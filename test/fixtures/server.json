@@ -1,0 +1,1077 @@
+{
+ "GET /me": {
+  "id": "player-a5cfa2c7-7e56-3158-8b19-6e37fc5818f1",
+  "displayName": "psyke",
+  "locale": "it",
+  "avatar": {
+   "body": "body-farmer",
+   "eyes": "eyes-brown",
+   "top": "top-farmer",
+   "hair": "hair-short",
+   "hairStyle": "hair-short",
+   "faceHair": "face-clean",
+   "hairColor": "hair-brown",
+   "skin": "skin-medium",
+   "hat": "hat-none",
+   "lower": "lower-farmer",
+   "shoes": "shoes-brown",
+   "weapon": "weapon-none"
+  },
+  "revision": "1"
+ },
+ "GET /avatar/catalog": {
+  "slots": [
+   {
+    "id": "SKIN",
+    "labelKey": "avatar.slot.skin",
+    "label": "Pelle",
+    "assets": [
+     {
+      "id": "skin-light",
+      "slot": "SKIN",
+      "labelKey": "avatar.asset.skin-light",
+      "label": "skin-light",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#29202c\" d=\"M11 6h10v2h3v4h1v7h-2v3h3v2h2v8h-5v4h1v3H8v-3h1v-4H4v-8h2v-2h3v-3H7v-7h1V8h3z\"/><path fill=\"#f1c7a5\" d=\"M11 8h10v2h2v5h1v3h-2v3h-3v3h-6v-3h-3v-3H8v-3h1v-5h2zM5 28h4v3H5zm18 0h4v3h-4z\"/><path fill=\"#774c46\" d=\"M13 18h6v1h-6z\"/><path fill=\"#ac6d61\" d=\"M14 19h4v1h-4z\"/><path fill=\"#fff1d7\" opacity=\".28\" d=\"M15 15h2v2h-2z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "skin-medium",
+      "slot": "SKIN",
+      "labelKey": "avatar.asset.skin-medium",
+      "label": "skin-medium",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#29202c\" d=\"M11 6h10v2h3v4h1v7h-2v3h3v2h2v8h-5v4h1v3H8v-3h1v-4H4v-8h2v-2h3v-3H7v-7h1V8h3z\"/><path fill=\"#c58c64\" d=\"M11 8h10v2h2v5h1v3h-2v3h-3v3h-6v-3h-3v-3H8v-3h1v-5h2zM5 28h4v3H5zm18 0h4v3h-4z\"/><path fill=\"#774c46\" d=\"M13 18h6v1h-6z\"/><path fill=\"#ac6d61\" d=\"M14 19h4v1h-4z\"/><path fill=\"#fff1d7\" opacity=\".28\" d=\"M15 15h2v2h-2z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "skin-dark",
+      "slot": "SKIN",
+      "labelKey": "avatar.asset.skin-dark",
+      "label": "skin-dark",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#29202c\" d=\"M11 6h10v2h3v4h1v7h-2v3h3v2h2v8h-5v4h1v3H8v-3h1v-4H4v-8h2v-2h3v-3H7v-7h1V8h3z\"/><path fill=\"#71503a\" d=\"M11 8h10v2h2v5h1v3h-2v3h-3v3h-6v-3h-3v-3H8v-3h1v-5h2zM5 28h4v3H5zm18 0h4v3h-4z\"/><path fill=\"#3d2327\" d=\"M13 18h6v1h-6z\"/><path fill=\"#ad785f\" d=\"M14 19h4v1h-4z\"/><path fill=\"#fff1d7\" opacity=\".28\" d=\"M15 15h2v2h-2z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "skin-pale",
+      "slot": "SKIN",
+      "labelKey": "avatar.asset.skin-pale",
+      "label": "skin-pale",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#29202c\" d=\"M11 6h10v2h3v4h1v7h-2v3h3v2h2v8h-5v4h1v3H8v-3h1v-4H4v-8h2v-2h3v-3H7v-7h1V8h3z\"/><path fill=\"#ead6bd\" d=\"M11 8h10v2h2v5h1v3h-2v3h-3v3h-6v-3h-3v-3H8v-3h1v-5h2zM5 28h4v3H5zm18 0h4v3h-4z\"/><path fill=\"#774c46\" d=\"M13 18h6v1h-6z\"/><path fill=\"#ac6d61\" d=\"M14 19h4v1h-4z\"/><path fill=\"#fff1d7\" opacity=\".28\" d=\"M15 15h2v2h-2z\"/></svg>",
+      "color": null
+     }
+    ]
+   },
+   {
+    "id": "EYES",
+    "labelKey": "avatar.slot.eyes",
+    "label": "Occhi",
+    "assets": [
+     {
+      "id": "eyes-green",
+      "slot": "EYES",
+      "labelKey": "avatar.asset.eyes-green",
+      "label": "eyes-green",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#fff2dc\" d=\"M10 14h4v3h-4zm8 0h4v3h-4z\"/><path fill=\"#50fa7b\" d=\"M12 14h2v3h-2zm6 0h2v3h-2z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "eyes-brown",
+      "slot": "EYES",
+      "labelKey": "avatar.asset.eyes-brown",
+      "label": "eyes-brown",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#fff2dc\" d=\"M10 14h4v3h-4zm8 0h4v3h-4z\"/><path fill=\"#a66b46\" d=\"M12 14h2v3h-2zm6 0h2v3h-2z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "eyes-black",
+      "slot": "EYES",
+      "labelKey": "avatar.asset.eyes-black",
+      "label": "eyes-black",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#fff2dc\" d=\"M10 14h4v3h-4zm8 0h4v3h-4z\"/><path fill=\"#202020\" d=\"M12 14h2v3h-2zm6 0h2v3h-2z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "eyes-blue",
+      "slot": "EYES",
+      "labelKey": "avatar.asset.eyes-blue",
+      "label": "eyes-blue",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#fff2dc\" d=\"M10 14h4v3h-4zm8 0h4v3h-4z\"/><path fill=\"#51a7ff\" d=\"M12 14h2v3h-2zm6 0h2v3h-2z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "eyes-ice",
+      "slot": "EYES",
+      "labelKey": "avatar.asset.eyes-ice",
+      "label": "eyes-ice",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#fff2dc\" d=\"M10 14h4v3h-4zm8 0h4v3h-4z\"/><path fill=\"#a9efff\" d=\"M12 14h2v3h-2zm6 0h2v3h-2z\"/></svg>",
+      "color": null
+     }
+    ]
+   },
+   {
+    "id": "HAIR_COLOR",
+    "labelKey": "avatar.slot.hair_color",
+    "label": "Colore capelli",
+    "assets": [
+     {
+      "id": "hair-blonde",
+      "slot": "HAIR_COLOR",
+      "labelKey": "avatar.asset.hair-blonde",
+      "label": "hair-blonde",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#dccb77\" d=\"M8 11h16v16H8z\"/></svg>",
+      "color": "#dccb77"
+     },
+     {
+      "id": "hair-carrot",
+      "slot": "HAIR_COLOR",
+      "labelKey": "avatar.asset.hair-carrot",
+      "label": "hair-carrot",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#c96b32\" d=\"M8 11h16v16H8z\"/></svg>",
+      "color": "#c96b32"
+     },
+     {
+      "id": "hair-brown",
+      "slot": "HAIR_COLOR",
+      "labelKey": "avatar.asset.hair-brown",
+      "label": "hair-brown",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#70462f\" d=\"M8 11h16v16H8z\"/></svg>",
+      "color": "#70462f"
+     },
+     {
+      "id": "hair-black",
+      "slot": "HAIR_COLOR",
+      "labelKey": "avatar.asset.hair-black",
+      "label": "hair-black",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#25242a\" d=\"M8 11h16v16H8z\"/></svg>",
+      "color": "#25242a"
+     },
+     {
+      "id": "hair-white",
+      "slot": "HAIR_COLOR",
+      "labelKey": "avatar.asset.hair-white",
+      "label": "hair-white",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#e8e6df\" d=\"M8 11h16v16H8z\"/></svg>",
+      "color": "#e8e6df"
+     }
+    ]
+   },
+   {
+    "id": "HAIR_STYLE",
+    "labelKey": "avatar.slot.hair_style",
+    "label": "Capelli",
+    "assets": [
+     {
+      "id": "hair-short",
+      "slot": "HAIR_STYLE",
+      "labelKey": "avatar.asset.hair-short",
+      "label": "hair-short",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#303247\" d=\"M11 5h10v2h3v7h-3v-3h-3V9h-4v2h-3v3H8V8h3z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "hair-long",
+      "slot": "HAIR_STYLE",
+      "labelKey": "avatar.asset.hair-long",
+      "label": "hair-long",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#303247\" d=\"M11 5h10v2h3v7h-3v-3h-3V9h-4v2h-3v3H8V8h3zM8 12h2v10H7v-7h1zm14 0h2v3h1v7h-3z\"/></svg>",
+      "color": null
+     }
+    ]
+   },
+   {
+    "id": "FACE_HAIR",
+    "labelKey": "avatar.slot.face_hair",
+    "label": "Peli facciali",
+    "assets": [
+     {
+      "id": "face-clean",
+      "slot": "FACE_HAIR",
+      "labelKey": "avatar.asset.face-clean",
+      "label": "face-clean",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#594233\" d=\"\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "face-long-beard",
+      "slot": "FACE_HAIR",
+      "labelKey": "avatar.asset.face-long-beard",
+      "label": "face-long-beard",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#594233\" d=\"M10 18h2v2h8v-2h2v5h-2v3h-2v2h-4v-2h-2v-3h-2z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "face-goatee",
+      "slot": "FACE_HAIR",
+      "labelKey": "avatar.asset.face-goatee",
+      "label": "face-goatee",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#594233\" d=\"M14 20h4v4h-4z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "face-sideburns",
+      "slot": "FACE_HAIR",
+      "labelKey": "avatar.asset.face-sideburns",
+      "label": "face-sideburns",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#594233\" d=\"M9 13h2v6H9zm12 0h2v6h-2z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "face-mustache",
+      "slot": "FACE_HAIR",
+      "labelKey": "avatar.asset.face-mustache",
+      "label": "face-mustache",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#594233\" d=\"M13 17h6v1h2v2h-4v-1h-2v1h-4v-2h2z\"/></svg>",
+      "color": null
+     }
+    ]
+   },
+   {
+    "id": "HAT",
+    "labelKey": "avatar.slot.hat",
+    "label": "Copricapo",
+    "assets": [
+     {
+      "id": "hat-none",
+      "slot": "HAT",
+      "labelKey": "avatar.asset.hat-none",
+      "label": "hat-none",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#303247\" d=\"\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "hat-farmer",
+      "slot": "HAT",
+      "labelKey": "avatar.asset.hat-farmer",
+      "label": "hat-farmer",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#a67646\" d=\"M11 4h10v2h2v3h4v2H5V9h4V6h2z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "hat-soldier",
+      "slot": "HAT",
+      "labelKey": "avatar.asset.hat-soldier",
+      "label": "hat-soldier",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#777f8e\" d=\"M11 3h10v2h3v3h1v6h-2v-3H9v3H7V8h1V5h3z\"/><path fill=\"#b1b9c7\" d=\"M11 5h10v1H11zm2 4h6v1h-6z\"/><path fill=\"#454e5e\" d=\"M9 10h14v1H9z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "hat-mage",
+      "slot": "HAT",
+      "labelKey": "avatar.asset.hat-mage",
+      "label": "hat-mage",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#6f63c8\" d=\"M17 1h3v2h-2v2h2v2h3v3h4v2H5v-2h6V7h3V4h3z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "hat-druid",
+      "slot": "HAT",
+      "labelKey": "avatar.asset.hat-druid",
+      "label": "hat-druid",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#6f8f43\" d=\"M20 1h6v2h-4v2h-2v2h3v2h2v2h2v2H5v-2h2V9h2V7h3V5h4V3h4z\"/><path fill=\"#3b5031\" d=\"M8 10h16v2H8z\"/></svg>",
+      "color": null
+     }
+    ]
+   },
+   {
+    "id": "TOP",
+    "labelKey": "avatar.slot.top",
+    "label": "Outfit superiore",
+    "assets": [
+     {
+      "id": "top-farmer",
+      "slot": "TOP",
+      "labelKey": "avatar.asset.top-farmer",
+      "label": "top-farmer",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#a67646\" d=\"M9 22h4v2h6v-2h4v2h3v4h-4v3H10v-3H6v-4h3z\"/><path fill=\"#55718b\" d=\"M11 23h2v3h6v-3h2v8H11z\"/><path fill=\"#3a302c\" d=\"M10 28h12v1H10z\"/><path fill=\"#dfb868\" d=\"M15 28h2v1h-2z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "top-soldier",
+      "slot": "TOP",
+      "labelKey": "avatar.asset.top-soldier",
+      "label": "top-soldier",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#454e5e\" d=\"M8 22h5v2h6v-2h5v1h3v5h-4v2H9v-2H5v-5h3z\"/><path fill=\"#777f8e\" d=\"M8 23h4v1h8v-1h4v1h2v3h-4v2H10v-2H6v-3h2z\"/><path fill=\"#abb4c2\" d=\"M7 24h4v1H7zm14 0h4v1h-4zM11 26h10v1H11z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "top-apprentice",
+      "slot": "TOP",
+      "labelKey": "avatar.asset.top-apprentice",
+      "label": "top-apprentice",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#52659e\" d=\"M9 22h4v2h6v-2h4v2h3v4h-4v3h1v3h1v3H8v-3h1v-3h1v-3H6v-4h3z\"/><path fill=\"#38324f\" d=\"M10 28h12v2H10zm5 2h2v4h-2z\"/><path fill=\"#a9bbdc\" d=\"M13 23h2v2h2v-2h2v2h-2v2h-2v-2h-2zM8 35h16v1H8z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "top-mage",
+      "slot": "TOP",
+      "labelKey": "avatar.asset.top-mage",
+      "label": "top-mage",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#6f63c8\" d=\"M9 22h4v2h6v-2h4v2h3v4h-4v3h1v3h1v3H8v-3h1v-3h1v-3H6v-4h3z\"/><path fill=\"#38324f\" d=\"M10 28h12v2H10zm5 2h2v4h-2z\"/><path fill=\"#e1bd71\" d=\"M13 23h2v2h2v-2h2v2h-2v2h-2v-2h-2zM8 35h16v1H8z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "top-cleric",
+      "slot": "TOP",
+      "labelKey": "avatar.asset.top-cleric",
+      "label": "top-cleric",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#454e5e\" d=\"M8 22h5v2h6v-2h5v1h3v5h-4v2H9v-2H5v-5h3z\"/><path fill=\"#777f8e\" d=\"M8 23h4v1h8v-1h4v1h2v3h-4v2H10v-2H6v-3h2z\"/><path fill=\"#abb4c2\" d=\"M7 24h4v1H7zm14 0h4v1h-4zM11 26h10v1H11z\"/><path fill=\"#edece4\" d=\"M13 24h6v6h-6z\"/><path fill=\"#a53d46\" d=\"M15 25h2v1h1v1h-1v2h-2v-2h-1v-1h1z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "top-druid",
+      "slot": "TOP",
+      "labelKey": "avatar.asset.top-druid",
+      "label": "top-druid",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#6f8f43\" d=\"M9 22h4v2h6v-2h4v2h3v4h-4v3H10v-3H6v-4h3z\"/><path fill=\"#b99761\" d=\"M19 23h2v2h-2v2h-2v2h-2v2h-2v-3h2v-2h2v-2h2z\"/><path fill=\"#3a302c\" d=\"M10 28h12v1H10z\"/><path fill=\"#dfb868\" d=\"M15 28h2v1h-2z\"/></svg>",
+      "color": null
+     }
+    ]
+   },
+   {
+    "id": "LOWER",
+    "labelKey": "avatar.slot.lower",
+    "label": "Gambe",
+    "assets": [
+     {
+      "id": "lower-farmer",
+      "slot": "LOWER",
+      "labelKey": "avatar.asset.lower-farmer",
+      "label": "lower-farmer",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#546044\" d=\"M10 29h12v3h-1v5h-4v-4h-2v4h-4v-5h-1z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "lower-soldier",
+      "slot": "LOWER",
+      "labelKey": "avatar.asset.lower-soldier",
+      "label": "lower-soldier",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#777f8e\" d=\"M10 29h12v3h-1v5h-4v-4h-2v4h-4v-5h-1z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "lower-cleric",
+      "slot": "LOWER",
+      "labelKey": "avatar.asset.lower-cleric",
+      "label": "lower-cleric",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#777f8e\" d=\"M10 29h12v3h-1v5h-4v-4h-2v4h-4v-5h-1z\"/><path fill=\"#edece4\" d=\"M13 29h6v5h-2v-1h-2v1h-2z\"/><path fill=\"#a53d46\" d=\"M15 29h2v3h-2z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "lower-druid",
+      "slot": "LOWER",
+      "labelKey": "avatar.asset.lower-druid",
+      "label": "lower-druid",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#6f8f43\" d=\"M10 29h12v3h-1v5h-4v-4h-2v4h-4v-5h-1z\"/></svg>",
+      "color": null
+     }
+    ]
+   },
+   {
+    "id": "SHOES",
+    "labelKey": "avatar.slot.shoes",
+    "label": "Scarpe",
+    "assets": [
+     {
+      "id": "shoes-brown",
+      "slot": "SHOES",
+      "labelKey": "avatar.asset.shoes-brown",
+      "label": "shoes-brown",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#67452f\" d=\"M11 35h4v3H9v-2h2z\"/><path fill=\"#67452f\" d=\"M17 35h4v1h2v2h-6z\"/><path fill=\"#2a2331\" d=\"M9 38h6v1H9zm8 0h6v1h-6z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "shoes-grey",
+      "slot": "SHOES",
+      "labelKey": "avatar.asset.shoes-grey",
+      "label": "shoes-grey",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#777f8e\" d=\"M11 35h4v3H9v-2h2z\"/><path fill=\"#777f8e\" d=\"M17 35h4v1h2v2h-6z\"/><path fill=\"#2a2331\" d=\"M9 38h6v1H9zm8 0h6v1h-6z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "shoes-red",
+      "slot": "SHOES",
+      "labelKey": "avatar.asset.shoes-red",
+      "label": "shoes-red",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#a54a68\" d=\"M11 35h4v3H9v-2h2z\"/><path fill=\"#a54a68\" d=\"M17 35h4v1h2v2h-6z\"/><path fill=\"#2a2331\" d=\"M9 38h6v1H9zm8 0h6v1h-6z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "shoes-mixed",
+      "slot": "SHOES",
+      "labelKey": "avatar.asset.shoes-mixed",
+      "label": "shoes-mixed",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#67452f\" d=\"M11 35h4v3H9v-2h2z\"/><path fill=\"#bd93f9\" d=\"M17 35h4v1h2v2h-6z\"/><path fill=\"#2a2331\" d=\"M9 38h6v1H9zm8 0h6v1h-6z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "shoes-sneakers",
+      "slot": "SHOES",
+      "labelKey": "avatar.asset.shoes-sneakers",
+      "label": "shoes-sneakers",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#cc4e57\" d=\"M11 35h4v3H9v-2h2z\"/><path fill=\"#cc4e57\" d=\"M17 35h4v1h2v2h-6z\"/><path fill=\"#fff5e8\" d=\"M9 38h6v1H9zm8 0h6v1h-6z\"/><path fill=\"#fff5e8\" d=\"M11 36h3v1h-3zm7 0h3v1h-3z\"/></svg>",
+      "color": null
+     }
+    ]
+   },
+   {
+    "id": "WEAPON",
+    "labelKey": "avatar.slot.weapon",
+    "label": "Arma",
+    "assets": [
+     {
+      "id": "weapon-none",
+      "slot": "WEAPON",
+      "labelKey": "avatar.asset.weapon-none",
+      "label": "weapon-none",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"></svg>",
+      "color": null
+     },
+     {
+      "id": "weapon-sword",
+      "slot": "WEAPON",
+      "labelKey": "avatar.asset.weapon-sword",
+      "label": "weapon-sword",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#292737\" d=\"M1 22h10v2h1v7h-2v3H8v2H4v-2H2v-3H0v-7h1z\"/><path fill=\"#a6b6cf\" d=\"M2 23h8v2h1v5H9v3H7v2H5v-2H3v-3H1v-5h1z\"/><path fill=\"#424f69\" d=\"M3 24h6v2h1v3H8v3H6v1H5v-2H3v-2H2v-3h1z\"/><path fill=\"#dfb569\" d=\"M5 25h2v2h2v2H7v2H5v-2H3v-2h2z\"/><path fill=\"#b9c3cf\" d=\"M25 10h2v1h1v14h-4V11h1z\"/><path fill=\"#e2b46b\" d=\"M22 25h8v2h-3v1h-2v-1h-3zm2 6h3v2h-3z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "weapon-staff",
+      "slot": "WEAPON",
+      "labelKey": "avatar.asset.weapon-staff",
+      "label": "weapon-staff",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#362437\" d=\"M1 24h4v1h2v-1h4v8H7v1H5v-1H1z\"/><path fill=\"#efdfbb\" d=\"M2 24h3v1h2v-1h3v6H7v1H5v-1H2z\"/><path fill=\"#946a85\" d=\"M3 26h2v1H3zm4 0h2v1H7zm-4 2h2v1H3zm4 0h2v1H7z\"/><path fill=\"#8b5a36\" d=\"M24 9h2v19h-2zm0 22h2v8h-2z\"/><path fill=\"#87decb\" d=\"M23 8h4v4h-4z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "weapon-bow",
+      "slot": "WEAPON",
+      "labelKey": "avatar.asset.weapon-bow",
+      "label": "weapon-bow",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#b68553\" d=\"M6 19h1v9H6zm0 12h1v3H6z\"/><path fill=\"#bdc9dc\" d=\"M6 17h1v1h1v2H5v-2h1z\"/><path fill=\"#555964\" d=\"M4 31h2v3H4zm3 0h2v3H7z\"/><path fill=\"#9b7046\" d=\"M24 13h2v2h2v3h2v5h1v5h-1v4h-2v3h-2v2h-2v-2h2v-4h2v-4h1v-3h-1v-5h-2v-3h-2z\"/><path fill=\"#c4ad93\" d=\"M24 14h1v14h-1zm0 17h1v5h-1z\"/></svg>",
+      "color": null
+     },
+     {
+      "id": "weapon-pc",
+      "slot": "WEAPON",
+      "labelKey": "avatar.asset.weapon-pc",
+      "label": "weapon-pc",
+      "tier": "base",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\" shape-rendering=\"crispEdges\"><path fill=\"#33394b\" d=\"M12 21h15v1h1v8h3v3H10v-2h2z\"/><path fill=\"#080f13\" d=\"M13 22h13v8H13z\"/><path fill=\"#58d78a\" d=\"M14 23h4v1h-4zm5 0h5v1h-5zm-4 2h7v1h-7zm0 2h3v1h-3zm4 0h6v1h-6z\"/><path fill=\"#33394b\" d=\"M11 30h20v1H11z\"/><path fill=\"#9ba5bc\" d=\"M12 31h17v1H12z\"/><path fill=\"#dbe0e7\" d=\"M10 32h21v1H10z\"/></svg>",
+      "color": null
+     }
+    ]
+   }
+  ],
+  "premium": []
+ },
+ "GET /packages": [
+  {
+   "id": "healthy-lifestyle",
+   "version": "1",
+   "name": "Healthy Lifestyle",
+   "description": "Build a steady daily rhythm.",
+   "currencies": [
+    {
+     "id": "healthy-coin",
+     "name": "Healthy Coin",
+     "symbol": "HC"
+    }
+   ],
+   "goals": [
+    {
+     "id": "daily-walk",
+     "name": "Daily walk",
+     "description": "Take a walk and keep the rhythm.",
+     "goalType": "ROUTINES",
+     "schedule": "0 9 * * *",
+     "rewards": [
+      {
+       "id": "walk-hc",
+       "type": "CURRENCY",
+       "currencyId": "healthy-coin",
+       "amount": 1
+      },
+      {
+       "id": "walk-xp",
+       "type": "EXPERIENCE",
+       "currencyId": null,
+       "amount": 5
+      }
+     ]
+    }
+   ],
+   "missions": [
+    {
+     "id": "daily-health",
+     "name": "Daily health",
+     "goalIds": [
+      "daily-walk"
+     ],
+     "progressStrategy": "ACTIVITY_COMPLETION"
+    }
+   ],
+   "campaigns": [
+    {
+     "id": "healthy-life",
+     "name": "Healthy Lifestyle",
+     "missionIds": [
+      "daily-health"
+     ],
+     "ownership": "PLAYER"
+    }
+   ],
+   "stores": [
+    {
+     "id": "healthy-store",
+     "name": "Healthy Store",
+     "itemIds": [
+      "pizza"
+     ]
+    }
+   ],
+   "storeItems": [
+    {
+     "id": "pizza",
+     "name": "Pizza",
+     "description": "A personal reward after building your rhythm.",
+     "price": {
+      "currencyId": "healthy-coin",
+      "amount": 1
+     }
+    }
+   ],
+   "parameters": [
+    {
+     "id": "walk-reward",
+     "type": "INTEGER",
+     "label": "Healthy Coins per walk",
+     "defaultValue": 1,
+     "min": 1,
+     "max": 10
+    }
+   ],
+   "bindings": [
+    {
+     "parameterId": "walk-reward",
+     "targetType": "GOAL_REWARD_AMOUNT",
+     "targetId": "daily-walk",
+     "rewardId": "walk-hc"
+    }
+   ]
+  },
+  {
+   "id": "study-focus",
+   "version": "1",
+   "name": "Study Focus",
+   "description": "Make time for deliberate learning.",
+   "currencies": [
+    {
+     "id": "study-token",
+     "name": "Study Token",
+     "symbol": "ST"
+    }
+   ],
+   "goals": [
+    {
+     "id": "study-session",
+     "name": "Focused study session",
+     "description": "Read, practice, or learn without distractions.",
+     "goalType": "ONESHOTS",
+     "schedule": null,
+     "rewards": [
+      {
+       "id": "study-st",
+       "type": "CURRENCY",
+       "currencyId": "study-token",
+       "amount": 1
+      },
+      {
+       "id": "study-xp",
+       "type": "EXPERIENCE",
+       "currencyId": null,
+       "amount": 5
+      }
+     ]
+    }
+   ],
+   "missions": [
+    {
+     "id": "study-session",
+     "name": "Study session",
+     "goalIds": [
+      "study-session"
+     ],
+     "progressStrategy": "ACTIVITY_COMPLETION"
+    }
+   ],
+   "campaigns": [
+    {
+     "id": "study-campaign",
+     "name": "Study Focus",
+     "missionIds": [
+      "study-session"
+     ],
+     "ownership": "PLAYER"
+    }
+   ],
+   "stores": [
+    {
+     "id": "study-rewards",
+     "name": "Study Rewards",
+     "itemIds": [
+      "gaming-break"
+     ]
+    }
+   ],
+   "storeItems": [
+    {
+     "id": "gaming-break",
+     "name": "Gaming break",
+     "description": "Take a well-earned short break.",
+     "price": {
+      "currencyId": "study-token",
+      "amount": 1
+     }
+    }
+   ],
+   "parameters": [],
+   "bindings": []
+  }
+ ],
+ "GET /me/journey": {
+  "installations": [
+   {
+    "id": "healthy-lifestyle::installation::1",
+    "packageId": "healthy-lifestyle",
+    "packageVersion": "1",
+    "configuration": {
+     "walk-reward": 3
+    }
+   },
+   {
+    "id": "study-focus::installation::1",
+    "packageId": "study-focus",
+    "packageVersion": "1",
+    "configuration": {}
+   }
+  ],
+  "currencies": [
+   {
+    "id": "healthy-lifestyle::currency::healthy-coin",
+    "name": "Healthy Coin",
+    "symbol": "HC"
+   },
+   {
+    "id": "study-focus::currency::study-token",
+    "name": "Study Token",
+    "symbol": "ST"
+   },
+   {
+    "id": "tlom::currency::xp",
+    "name": "Experience",
+    "symbol": "XP"
+   }
+  ],
+  "campaigns": [
+   {
+    "id": "healthy-lifestyle::campaign::healthy-life",
+    "name": "Healthy Lifestyle",
+    "missionIds": [
+     "healthy-lifestyle::mission::daily-health"
+    ],
+    "ownership": "PLAYER"
+   },
+   {
+    "id": "study-focus::campaign::study-campaign",
+    "name": "Study Focus",
+    "missionIds": [
+     "study-focus::mission::study-session"
+    ],
+    "ownership": "PLAYER"
+   }
+  ],
+  "missions": [
+   {
+    "id": "healthy-lifestyle::mission::daily-health",
+    "name": "Daily health",
+    "goalIds": [
+     "healthy-lifestyle::goal::daily-walk"
+    ],
+    "progressStrategy": "ACTIVITY_COMPLETION"
+   },
+   {
+    "id": "study-focus::mission::study-session",
+    "name": "Study session",
+    "goalIds": [
+     "study-focus::goal::study-session"
+    ],
+    "progressStrategy": "ACTIVITY_COMPLETION"
+   }
+  ],
+  "goals": [
+   {
+    "id": "healthy-lifestyle::goal::daily-walk",
+    "name": "Daily walk",
+    "description": "Take a walk and keep the rhythm.",
+    "goalType": "ROUTINES",
+    "schedule": "0 9 * * *",
+    "rewards": [
+     {
+      "id": "healthy-lifestyle::reward::walk-hc",
+      "type": "CURRENCY",
+      "currencyId": "healthy-lifestyle::currency::healthy-coin",
+      "amount": 3
+     },
+     {
+      "id": "healthy-lifestyle::reward::walk-xp",
+      "type": "EXPERIENCE",
+      "currencyId": null,
+      "amount": 5
+     }
+    ]
+   },
+   {
+    "id": "study-focus::goal::study-session",
+    "name": "Focused study session",
+    "description": "Read, practice, or learn without distractions.",
+    "goalType": "ONESHOTS",
+    "schedule": null,
+    "rewards": [
+     {
+      "id": "study-focus::reward::study-st",
+      "type": "CURRENCY",
+      "currencyId": "study-focus::currency::study-token",
+      "amount": 1
+     },
+     {
+      "id": "study-focus::reward::study-xp",
+      "type": "EXPERIENCE",
+      "currencyId": null,
+      "amount": 5
+     }
+    ]
+   }
+  ],
+  "occurrences": [
+   {
+    "id": "healthy-lifestyle::goal::daily-walk::occurrence::initial",
+    "goalId": "healthy-lifestyle::goal::daily-walk",
+    "status": "PENDING"
+   },
+   {
+    "id": "study-focus::goal::study-session::occurrence::initial",
+    "goalId": "study-focus::goal::study-session",
+    "status": "COMPLETED"
+   }
+  ]
+ },
+ "GET /me/wallet": {
+  "balances": [
+   {
+    "currencyId": "healthy-lifestyle::currency::healthy-coin",
+    "name": "Healthy Coin",
+    "symbol": "HC",
+    "balance": 0
+   },
+   {
+    "currencyId": "study-focus::currency::study-token",
+    "name": "Study Token",
+    "symbol": "ST",
+    "balance": 0
+   },
+   {
+    "currencyId": "tlom::currency::xp",
+    "name": "Experience",
+    "symbol": "XP",
+    "balance": 5
+   }
+  ],
+  "ledgerEntryCount": 3
+ },
+ "GET /me/stores": {
+  "stores": [
+   {
+    "id": "healthy-lifestyle::store::healthy-store",
+    "name": "Healthy Store",
+    "itemIds": [
+     "healthy-lifestyle::store-item::pizza"
+    ]
+   },
+   {
+    "id": "study-focus::store::study-rewards",
+    "name": "Study Rewards",
+    "itemIds": [
+     "study-focus::store-item::gaming-break"
+    ]
+   }
+  ],
+  "storeItems": [
+   {
+    "id": "healthy-lifestyle::store-item::pizza",
+    "name": "Pizza",
+    "description": "A personal reward after building your rhythm.",
+    "price": {
+     "currencyId": "healthy-lifestyle::currency::healthy-coin",
+     "amount": 1
+    }
+   },
+   {
+    "id": "study-focus::store-item::gaming-break",
+    "name": "Gaming break",
+    "description": "Take a well-earned short break.",
+    "price": {
+     "currencyId": "study-focus::currency::study-token",
+     "amount": 1
+    }
+   }
+  ]
+ },
+ "GET /me/purchases": [
+  {
+   "id": "fixture-purchase-1",
+   "requestId": "fixture-purchase-1",
+   "playerId": "player-a5cfa2c7-7e56-3158-8b19-6e37fc5818f1",
+   "storeId": "study-focus::store::study-rewards",
+   "storeItemId": "study-focus::store-item::gaming-break",
+   "price": {
+    "currencyId": "study-focus::currency::study-token",
+    "amount": 1
+   },
+   "purchasedAt": "2026-12-14T23:16:40.798143810Z"
+  }
+ ],
+ "GET /me/challenges": [
+  {
+   "id": "challenge-be567e69-037c-43c4-9e13-955b5c2d79fe",
+   "name": "No sugar",
+   "startedAt": "2026-12-14T23:16:40.816211931Z",
+   "currentRunSeconds": 0,
+   "highScoreSeconds": 0,
+   "highScoreBeaten": false,
+   "checkpointSeconds": 259200,
+   "checkpointRewardXp": 100,
+   "checkpointReached": false,
+   "checkpointAwarded": false
+  },
+  {
+   "id": "challenge-a2031fc2-0623-4114-b491-fc91466094d3",
+   "name": "Morning run",
+   "startedAt": "2026-12-14T23:16:40.828512520Z",
+   "currentRunSeconds": 0,
+   "highScoreSeconds": 0,
+   "highScoreBeaten": false,
+   "checkpointSeconds": null,
+   "checkpointRewardXp": 0,
+   "checkpointReached": false,
+   "checkpointAwarded": false
+  }
+ ],
+ "GET /me/parties": [
+  {
+   "id": "party-c4f09733-566f-445b-ad80-cbe49db39795",
+   "name": "The Fellowship",
+   "createdAt": "2026-12-14T23:16:40.840911173Z",
+   "isCreator": true,
+   "memberCount": 1
+  }
+ ],
+ "GET /parties/party-c4f09733-566f-445b-ad80-cbe49db39795": {
+  "id": "party-c4f09733-566f-445b-ad80-cbe49db39795",
+  "name": "The Fellowship",
+  "createdAt": "2026-12-14T23:16:40.840911173Z",
+  "joinCode": "0313ab7e-f431-4a4b-9cbf-26bd312744f5",
+  "isCreator": true,
+  "members": [
+   {
+    "playerId": "player-a5cfa2c7-7e56-3158-8b19-6e37fc5818f1",
+    "displayName": "psyke",
+    "avatar": {
+     "body": "body-farmer",
+     "eyes": "eyes-brown",
+     "top": "top-farmer",
+     "hair": "hair-short",
+     "hairStyle": "hair-short",
+     "faceHair": "face-clean",
+     "hairColor": "hair-brown",
+     "skin": "skin-medium",
+     "hat": "hat-none",
+     "lower": "lower-farmer",
+     "shoes": "shoes-brown",
+     "weapon": "weapon-none"
+    },
+    "joinedAt": "2026-12-14T23:16:40.840911173Z",
+    "isCreator": true
+   }
+  ]
+ },
+ "GET /parties/party-c4f09733-566f-445b-ad80-cbe49db39795/campaigns": [
+  {
+   "id": "party-campaign-b8ec4373-4797-4de4-9e2c-b615aca7c04c",
+   "name": "Spring cleaning",
+   "createdAt": "2026-12-14T23:16:40.858350983Z",
+   "isCreator": true
+  }
+ ],
+ "GET /parties/party-c4f09733-566f-445b-ad80-cbe49db39795/campaigns/party-campaign-b8ec4373-4797-4de4-9e2c-b615aca7c04c": {
+  "id": "party-campaign-b8ec4373-4797-4de4-9e2c-b615aca7c04c",
+  "partyId": "party-c4f09733-566f-445b-ad80-cbe49db39795",
+  "name": "Spring cleaning",
+  "createdByPlayerId": "player-a5cfa2c7-7e56-3158-8b19-6e37fc5818f1",
+  "createdAt": "2026-12-14T23:16:40.858350983Z",
+  "revision": "1",
+  "isCreator": true,
+  "missions": [
+   {
+    "id": "party-mission-5f0049a0-d804-4949-a263-58460175d961",
+    "name": "Kitchen",
+    "goals": [
+     {
+      "id": "party-goal-607df30e-20ba-449a-a1b8-8cdbae5f7c5f",
+      "name": "Clean the fridge",
+      "description": "",
+      "rewardAmount": 5,
+      "occurrences": [
+       {
+        "id": "party-occurrence-9e95ff84-7816-4e63-aea7-ee917ba2f0a3",
+        "status": "COMPLETED"
+       }
+      ]
+     },
+     {
+      "id": "party-goal-c65b4e50-f1d0-4e91-b75f-b7cc57d71861",
+      "name": "Scrub the oven",
+      "description": "",
+      "rewardAmount": 5,
+      "occurrences": [
+       {
+        "id": "party-occurrence-35f860d2-89e4-4b8e-a533-13363cb46eb5",
+        "status": "PENDING"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "GET /parties/party-c4f09733-566f-445b-ad80-cbe49db39795/wallet": {
+  "balances": [
+   {
+    "currencyId": "party::currency::party-coin",
+    "name": "Party Coin",
+    "symbol": "◈",
+    "balance": 5
+   }
+  ],
+  "ledgerEntryCount": 1
+ },
+ "GET /parties/party-c4f09733-566f-445b-ad80-cbe49db39795/stores": {
+  "stores": [
+   {
+    "id": "party::store::party-store",
+    "name": "Party Store",
+    "itemIds": [
+     "party::store-item::party-snack",
+     "party::store-item::party-banner",
+     "party::store-item::party-feast"
+    ]
+   }
+  ],
+  "storeItems": [
+   {
+    "id": "party::store-item::party-snack",
+    "name": "Party Snack",
+    "description": "A small shared treat.",
+    "price": {
+     "currencyId": "party::currency::party-coin",
+     "amount": 3
+    }
+   },
+   {
+    "id": "party::store-item::party-banner",
+    "name": "Party Banner",
+    "description": "A banner for the shared hall.",
+    "price": {
+     "currencyId": "party::currency::party-coin",
+     "amount": 5
+    }
+   },
+   {
+    "id": "party::store-item::party-feast",
+    "name": "Party Feast",
+    "description": "A feast for the whole Party.",
+    "price": {
+     "currencyId": "party::currency::party-coin",
+     "amount": 10
+    }
+   }
+  ]
+ },
+ "GET /localization/it": {
+  "locale": "it",
+  "fallbackLocale": "en",
+  "revision": "1",
+  "labels": {
+   "goal.action.complete": "Completa",
+   "goal.action.skip": "Salta",
+   "game.today.title": "Oggi",
+   "goal.action.remind": "Ricordamelo piu tardi",
+   "package.action.install": "Install"
+  }
+ },
+ "GET /localization/en": {
+  "locale": "en",
+  "fallbackLocale": "en",
+  "revision": "1",
+  "labels": {
+   "goal.action.complete": "Complete",
+   "goal.action.skip": "Skip",
+   "game.today.title": "Today",
+   "goal.action.remind": "Remind later",
+   "package.action.install": "Install"
+  }
+ }
+}

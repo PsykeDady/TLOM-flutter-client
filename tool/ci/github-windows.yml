@@ -1,0 +1,24 @@
+# GitHub Actions workflow that builds the Windows release (Flutter cannot cross-compile Windows from Linux).
+# Not active here: copy to .github/workflows/ of the repository that hosts TLOM-flutter and adjust
+# `working-directory` if the project is not at the repository root. NOT yet run anywhere.
+name: tlom-client-windows
+on: workflow_dispatch
+jobs:
+  windows:
+    runs-on: windows-latest   # ships VS 2022 with the C++ desktop workload and ATL
+    defaults:
+      run:
+        working-directory: TLOM-flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+      - run: flutter pub get
+      - run: flutter test
+      - run: powershell -ExecutionPolicy Bypass -File tool\build_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tlom-client-windows-x64
+          path: TLOM-flutter/dist/*.zip

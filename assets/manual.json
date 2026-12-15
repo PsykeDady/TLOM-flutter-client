@@ -1,0 +1,327 @@
+[
+	{
+		"id": "start",
+		"title": {
+			"it": "Per iniziare",
+			"en": "Getting started"
+		},
+		"entries": [
+			{
+				"id": "start.loop",
+				"title": {
+					"it": "Il ciclo del gioco",
+					"en": "The game loop"
+				},
+				"body": {
+					"it": "Scopri o crea un'attività, attivala, svoltila, guadagna la ricompensa, spendila nello Store e ricomincia. Ogni azione reale lascia una traccia nella tua leggenda.",
+					"en": "Discover or create an activity, activate it, do it, earn the reward, spend it in the Store, then repeat. Every real action leaves a mark on your legend."
+				}
+			},
+			{
+				"id": "start.menu",
+				"title": {
+					"it": "Dove sono le sezioni",
+					"en": "Where the sections are"
+				},
+				"body": {
+					"it": "Il pulsante ☰ in alto a sinistra apre il menu laterale con tutte le sezioni: Oggi, Sfide, Missioni, Campagne, Store, Pacchetti, Party e Manuale. Il menu si chiude toccando fuori o con ✕.",
+					"en": "The ☰ button in the top left opens the side menu with every section: Today, Runs, Missions, Campaigns, Store, Packages, Party and Manual. Close it by tapping outside or on ✕."
+				}
+			},
+			{
+				"id": "start.profile",
+				"title": {
+					"it": "Il tuo personaggio",
+					"en": "Your character"
+				},
+				"body": {
+					"it": "Toccando la tua icona in alto apri le impostazioni del giocatore: lingua, aspetto e uscita. La barra accanto al nome mostra l'esperienza accumulata.",
+					"en": "Tap your avatar at the top to open the player settings: language, appearance and sign out. The bar next to your name shows the experience you collected."
+				}
+			}
+		]
+	},
+	{
+		"id": "today",
+		"title": {
+			"it": "Oggi e attività",
+			"en": "Today and activities"
+		},
+		"entries": [
+			{
+				"id": "today.occurrences",
+				"title": {
+					"it": "Cosa vedi in Oggi",
+					"en": "What Today shows"
+				},
+				"body": {
+					"it": "In Oggi trovi le occorrenze del giorno: routine e attività una tantum. Ogni scheda mostra la ricompensa prevista e i pulsanti Completa, Salta e Ricordamelo più tardi.",
+					"en": "Today lists the occurrences of the day: routines and one-shot activities. Each card shows the expected reward and the Complete, Skip and Remind me later buttons."
+				}
+			},
+			{
+				"id": "today.create",
+				"title": {
+					"it": "Creare una routine o una one-shot",
+					"en": "Create a routine or a one-shot"
+				},
+				"body": {
+					"it": "Da Oggi puoi aprire tutte le routine e tutte le attività una tantum. Il pulsante + crea una nuova attività: nome, descrizione e, per le attività una tantum, la data e l'ora in cui deve comparire. Una routine parte da subito e resta tra le tue attività.",
+					"en": "From Today you can open every routine and every one-shot. The + button creates a new activity: name, description and, for one-shots, the date and time it should appear. A routine starts now and stays among your activities."
+				}
+			},
+			{
+				"id": "today.actions",
+				"title": {
+					"it": "Completa, salta, rimanda",
+					"en": "Complete, skip, postpone"
+				},
+				"body": {
+					"it": "Completa accredita denaro ed esperienza. Salta chiude l'attività senza ricompensa. Ricordamelo più tardi imposta un promemoria tra un'ora.",
+					"en": "Complete credits both money and experience. Skip closes the activity without reward. Remind me later sets a reminder one hour ahead."
+				}
+			}
+		]
+	},
+	{
+		"id": "runs",
+		"title": {
+			"it": "Sfide (Runs)",
+			"en": "Runs"
+		},
+		"entries": [
+			{
+				"id": "runs.timer",
+				"title": {
+					"it": "Come funziona il cronometro",
+					"en": "How the timer works"
+				},
+				"body": {
+					"it": "Una Sfida misura da quanto tempo stai mantenendo un comportamento. Il tempo è calcolato dal server a partire dall'inizio della sfida: nessun timer da lasciare aperto.",
+					"en": "A Run measures how long you have kept a behaviour going. The time is computed by the server from the Run start: there is no timer to keep open."
+				}
+			},
+			{
+				"id": "runs.break",
+				"title": {
+					"it": "Break: ricominciare",
+					"en": "Break: starting over"
+				},
+				"body": {
+					"it": "Il pulsante di interruzione chiude la sfida, aggiorna il record se hai fatto meglio e fa ripartire subito una nuova sfida da zero.",
+					"en": "The break button closes the Run, updates the high score if you did better and immediately starts a new Run from zero."
+				}
+			},
+			{
+				"id": "runs.checkpoint",
+				"title": {
+					"it": "Checkpoint e ricompensa",
+					"en": "Checkpoint and reward"
+				},
+				"body": {
+					"it": "Il checkpoint è opzionale e si imposta in minuti, ore o giorni. Raggiungerlo non interrompe la sfida: sblocca una ricompensa in esperienza, una sola volta per sfida.",
+					"en": "The checkpoint is optional and is set in minutes, hours or days. Reaching it does not end the Run: it unlocks an experience reward, once per Run."
+				}
+			}
+		]
+	},
+	{
+		"id": "missions",
+		"title": {
+			"it": "Missioni e campagne",
+			"en": "Missions and campaigns"
+		},
+		"entries": [
+			{
+				"id": "missions.rewards",
+				"title": {
+					"it": "Cosa danno le missioni",
+					"en": "What missions pay"
+				},
+				"body": {
+					"it": "Ogni missione paga sia monete sia esperienza: le monete finiscono nel Wallet, l'esperienza nella barra accanto al tuo nome.",
+					"en": "Every mission pays both coins and experience: coins go to the Wallet, experience goes to the bar next to your name."
+				}
+			},
+			{
+				"id": "missions.campaigns",
+				"title": {
+					"it": "Campagne",
+					"en": "Campaigns"
+				},
+				"body": {
+					"it": "Le campagne raggruppano più missioni in un percorso lungo. La barra di avanzamento della missione si riempie quando completi le attività collegate.",
+					"en": "Campaigns group several missions into a longer path. A mission progress bar fills as you complete its supporting activities."
+				}
+			}
+		]
+	},
+	{
+		"id": "economy",
+		"title": {
+			"it": "Monete ed esperienza",
+			"en": "Coins and experience"
+		},
+		"entries": [
+			{
+				"id": "economy.wallet",
+				"title": {
+					"it": "Wallet e XP sono cose diverse",
+					"en": "Wallet and XP are different things"
+				},
+				"body": {
+					"it": "Il Wallet contiene le monete, divise per tipo (per esempio Healthy Coin o Study Token). L'esperienza (XP) è separata e vive nella barra del personaggio. Il pulsante WALLET apre la modale con i saldi e lo storico acquisti.",
+					"en": "The Wallet holds coins, split by type (for example Healthy Coin or Study Token). Experience (XP) is separate and lives in the character bar. The WALLET button opens a modal with balances and purchase history."
+				}
+			},
+			{
+				"id": "economy.spend",
+				"title": {
+					"it": "Spendere",
+					"en": "Spending"
+				},
+				"body": {
+					"it": "Nello Store scegli una ricompensa e la paghi con le monete che hai guadagnato. Se non bastano, il pulsante segnala che serve più valuta.",
+					"en": "In the Store you pick a reward and pay with the coins you earned. If they are not enough, the button tells you that more currency is needed."
+				}
+			},
+			{
+				"id": "economy.ledger",
+				"title": {
+					"it": "Niente soldi dal nulla",
+					"en": "No money out of thin air"
+				},
+				"body": {
+					"it": "Il registro delle transazioni è la fonte di verità: ogni saldo è la somma dei movimenti. Completare due volte la stessa attività non duplica la ricompensa.",
+					"en": "The transaction ledger is the source of truth: every balance is the sum of its entries. Completing the same activity twice never duplicates the reward."
+				}
+			}
+		]
+	},
+	{
+		"id": "packages",
+		"title": {
+			"it": "Pacchetti",
+			"en": "Packages"
+		},
+		"entries": [
+			{
+				"id": "packages.free",
+				"title": {
+					"it": "Pacchetti gratuiti",
+					"en": "Free packages"
+				},
+				"body": {
+					"it": "I pacchetti sono estensioni dello Store e per ora sono tutti gratuiti. Si cercano per nome o descrizione e si installano con un tocco.",
+					"en": "Packages are Store extensions and are all free for now. Search them by name or description and install them with a tap."
+				}
+			},
+			{
+				"id": "packages.configuration",
+				"title": {
+					"it": "Configurazione",
+					"en": "Configuration"
+				},
+				"body": {
+					"it": "Alcuni pacchetti chiedono un valore, per esempio quante monete vale un'attività. Quel valore resta visibile nella scheda del pacchetto installato.",
+					"en": "Some packages ask for a value, for example how many coins an activity is worth. That value stays visible on the installed package card."
+				}
+			},
+			{
+				"id": "packages.uninstall",
+				"title": {
+					"it": "Disinstallare un pacchetto",
+					"en": "Uninstalling a package"
+				},
+				"body": {
+					"it": "Da Pacchetti puoi disinstallare ciò che hai installato: obiettivi, missioni e negozi del pacchetto spariscono dal gioco. Lo storico del portafoglio e gli acquisti restano, e reinstallando il pacchetto non puoi guadagnare due volte la stessa ricompensa.",
+					"en": "From Packages you can uninstall what you installed: the goals, missions and stores of that package disappear from the game. Wallet history and purchases stay, and reinstalling the package never lets you earn the same reward twice."
+				}
+			}
+		]
+	},
+	{
+		"id": "party",
+		"title": {
+			"it": "Party",
+			"en": "Party"
+		},
+		"entries": [
+			{
+				"id": "party.basics",
+				"title": {
+					"it": "Creare e unirsi a un Party",
+					"en": "Create and join a Party"
+				},
+				"body": {
+					"it": "Un Party è un gruppo di giocatori con campagne condivise e un Wallet separato. Chi crea il Party è il primo membro; chi riceve il codice può unirsi.",
+					"en": "A Party is a group of players with shared campaigns and a separate Wallet. Whoever creates the Party is the first member; whoever gets the code can join."
+				}
+			},
+			{
+				"id": "party.economy",
+				"title": {
+					"it": "Economia del Party",
+					"en": "Party economy"
+				},
+				"body": {
+					"it": "Le monete del Party sono separate dalle tue: completare un obiettivo del Party non tocca il tuo Wallet personale, e viceversa.",
+					"en": "Party coins are separate from yours: completing a Party goal never touches your personal Wallet, and vice versa."
+				}
+			}
+		]
+	},
+	{
+		"id": "help",
+		"title": {
+			"it": "Problemi comuni",
+			"en": "Troubleshooting"
+		},
+		"entries": [
+			{
+				"id": "help.login",
+				"title": {
+					"it": "Non riesco a entrare",
+					"en": "I cannot sign in"
+				},
+				"body": {
+					"it": "Controlla che il servizio di autenticazione locale sia attivo e riprova. Se l'installazione locale è stata appena avviata, il primo accesso può richiedere qualche secondo.",
+					"en": "Check that the local authentication service is running and try again. If the local installation has just started, the first sign-in can take a few seconds."
+				}
+			},
+			{
+				"id": "help.language",
+				"title": {
+					"it": "La lingua è sbagliata",
+					"en": "The language is wrong"
+				},
+				"body": {
+					"it": "Apri le impostazioni toccando la tua icona e scegli la lingua, oppure lascia Automatico: viene usata la lingua del browser.",
+					"en": "Open the settings by tapping your avatar and choose a language, or leave Automatic: the browser language is used."
+				}
+			},
+			{
+				"id": "help.data",
+				"title": {
+					"it": "Dati locali",
+					"en": "Local data"
+				},
+				"body": {
+					"it": "L'installazione locale salva i dati nella tua cartella utente. Disinstallare il programma non li cancella: puoi rimuoverli manualmente se vuoi ripartire da zero.",
+					"en": "The local installation stores its data in your home folder. Uninstalling the program does not delete it: remove it manually if you want a clean slate."
+				}
+			},
+			{
+				"id": "help.reset",
+				"title": {
+					"it": "Ricominciare da zero",
+					"en": "Starting over"
+				},
+				"body": {
+					"it": "Nelle impostazioni del giocatore trovi la zona pericolosa: Azzera i miei progressi cancella pacchetti, obiettivi, portafoglio, acquisti e sfide, lasciando profilo e avatar. Nelle build di sviluppo compare anche l'azzeramento dell'intero database del server, che non esiste nelle build normali.",
+					"en": "The player settings hold a danger zone: Reset my progress deletes packages, goals, wallet, purchases and runs while keeping profile and avatar. Development builds also show a reset of the whole server database, which does not exist in normal builds."
+				}
+			}
+		]
+	}
+]
