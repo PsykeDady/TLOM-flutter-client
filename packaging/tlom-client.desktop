@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=TLOM
+GenericName=Personal Journey Game
+Comment=The Legend of Myself — Player Client
+Exec=@BIN_DIR@/tlom-client
+TryExec=@BIN_DIR@/tlom-client
+Icon=tlom-client
+Terminal=false
+StartupNotify=true
+StartupWMClass=it.tlom.tlom_client
+Categories=Game;RolePlaying;
+Keywords=tlom;game;journey;habits;challenge;party;

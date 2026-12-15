@@ -20,9 +20,7 @@ mkdir -p dist
 for target in "${targets[@]}"; do
   case "$target" in
     linux)
-      flutter build linux --release "${defines[@]}"
-      tar -C build/linux/x64/release --transform "s,^bundle,tlom-client-$version-linux-x64," \
-        -czf "dist/tlom-client-$version-linux-x64.tar.gz" bundle
+      ./install.sh --bundle
       ;;
     android)
       flutter build apk --release "${defines[@]}"

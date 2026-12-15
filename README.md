@@ -3,8 +3,9 @@
 Native Player Client for the TLOM platform: `/api/v1` backend and Keycloak realm.
 Targets: Linux, Windows, Android, plus iOS and macOS (configured, never compiled).
 
-On Linux this client is shipped by the workspace installer: `../install.sh` builds it, installs it together with the
-backend, PostgreSQL and Keycloak, and the `tlom` launcher opens it already pointed at the local server.
+The Linux client is installed independently of the server with `./install.sh`: it builds the Flutter bundle
+(or installs from a prebuilt package) and adds a desktop entry, without touching Java, PostgreSQL or Keycloak.
+The server is a separate application installed from the workspace root (`TLOM-server`).
 
 ## Requirements
 
@@ -16,6 +17,22 @@ backend, PostgreSQL and Keycloak, and the `tlom` launcher opens it already point
 | macOS / iOS | macOS | Flutter, Xcode, CocoaPods |
 
 Flutter does not cross-compile desktop targets: each desktop binary must be built on its own OS.
+
+## Install (Linux)
+
+```sh
+./install.sh                  # system-wide in /usr/local (sudo only to copy files)
+./install.sh --local          # per-user in ~/.local, no sudo
+./install.sh --prefix=DIR     # custom prefix
+./install.sh --bundle         # build dist/tlom-client-<version>-linux-<arch>/ + .tar.gz
+./install.sh -U               # uninstall (same --local/--prefix as the install)
+```
+
+Useful options: `--no-build` reuses `build/linux/<arch>/release/bundle`; `--dry-run` prints the plan.
+Optional server defaults passed as `--dart-define`: `TLOM_API_URL`, `TLOM_OIDC_AUTHORITY`,
+`TLOM_OIDC_CLIENT_ID`, `TLOM_DEV_TOOLS` (read from the environment when running the installer).
+Installed files: `<prefix>/bin/tlom-client`, `<prefix>/lib/tlom-client/`, desktop entry and icon under
+`<prefix>/share/`. A bundle produced by `--bundle` contains `install.sh`, so it installs without Flutter.
 
 ## Build
 
@@ -50,7 +67,7 @@ Precedence: value saved from the login screen ("Server settings") → environmen
 | `TLOM_DEV_TOOLS` (dart-define only) | `false`; `true` shows the database reset |
 | `TLOM_OIDC_LOOPBACK_PORT` (dart-define only) | `18081`; must match the redirect URI registered in Keycloak |
 
-Example against the local installer stack (`tlomctl start`), which is what `tlom` does for you:
+Example against a local server started with `tlomctl start`:
 
 ```sh
 TLOM_API_URL=http://127.0.0.1:18080/api/v1 TLOM_OIDC_AUTHORITY=http://127.0.0.1:8180/realms/tlom \
@@ -69,7 +86,7 @@ The app signs in as the public client **`tlom-flutter`** (Authorization Code + P
 - Android / iOS / macOS: AppAuth with redirect `it.tlom.client:/oauthredirect`.
 
 New realms get the client from `TLOM-server/src/main/resources/tlom-realm.json`. Keycloak never re-imports an
-existing realm, so register it once on running installations (the `tlom` launcher does this automatically for the local stack):
+existing realm, so register it once on running installations (the server's `tlomctl` launcher does this automatically on start):
 
 ```sh
 tool/register_keycloak_client.sh --keycloak http://localhost:8180   # asks for the admin password
