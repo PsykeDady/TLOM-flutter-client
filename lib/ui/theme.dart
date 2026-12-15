@@ -57,10 +57,21 @@ enum ScreenClass {
 }
 
 /// Serif stack matching the web client (`Georgia, "Times New Roman", serif`) with per-platform fallbacks.
-const _fontFallback = ['Times New Roman', 'Noto Serif', 'DejaVu Serif', 'Liberation Serif', 'serif'];
+const _fontFallback = [
+  'Times New Roman',
+  'Noto Serif',
+  'DejaVu Serif',
+  'Liberation Serif',
+  'serif',
+];
 
 abstract final class TlomText {
-  static const eyebrow = TextStyle(color: TlomColors.cyan, fontSize: 11.2, fontWeight: FontWeight.w700, letterSpacing: 0.9);
+  static const eyebrow = TextStyle(
+    color: TlomColors.cyan,
+    fontSize: 11.2,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0.9,
+  );
   static const muted = TextStyle(color: TlomColors.muted);
   static const mutedSmall = TextStyle(color: TlomColors.muted, fontSize: 12.8);
   static const h3 = TextStyle(fontSize: 18.7, fontWeight: FontWeight.w700);
@@ -69,15 +80,19 @@ abstract final class TlomText {
 }
 
 ThemeData buildTlomTheme() {
-  final scheme = ColorScheme.fromSeed(seedColor: TlomColors.primary, brightness: Brightness.dark).copyWith(
-    primary: TlomColors.primary,
-    onPrimary: TlomColors.onPrimary,
-    secondary: TlomColors.accent,
-    surface: TlomColors.surface,
-    onSurface: TlomColors.foreground,
-    error: TlomColors.danger,
-    outline: TlomColors.border,
-  );
+  final scheme =
+      ColorScheme.fromSeed(
+        seedColor: TlomColors.primary,
+        brightness: Brightness.dark,
+      ).copyWith(
+        primary: TlomColors.primary,
+        onPrimary: TlomColors.onPrimary,
+        secondary: TlomColors.accent,
+        surface: TlomColors.surface,
+        onSurface: TlomColors.foreground,
+        error: TlomColors.danger,
+        outline: TlomColors.border,
+      );
   const inputBorder = OutlineInputBorder(
     borderRadius: BorderRadius.all(Radii.sm),
     borderSide: BorderSide(color: TlomColors.border),
@@ -93,7 +108,10 @@ ThemeData buildTlomTheme() {
     splashFactory: InkSparkle.splashFactory,
   );
   return base.copyWith(
-    textTheme: base.textTheme.apply(bodyColor: TlomColors.foreground, displayColor: TlomColors.foreground),
+    textTheme: base.textTheme.apply(
+      bodyColor: TlomColors.foreground,
+      displayColor: TlomColors.foreground,
+    ),
     inputDecorationTheme: InputDecorationTheme(
       isDense: true,
       filled: true,
@@ -103,14 +121,20 @@ ThemeData buildTlomTheme() {
       border: inputBorder,
       enabledBorder: inputBorder,
       disabledBorder: inputBorder,
-      focusedBorder: inputBorder.copyWith(borderSide: const BorderSide(color: TlomColors.cyan, width: 2)),
+      focusedBorder: inputBorder.copyWith(
+        borderSide: const BorderSide(color: TlomColors.cyan, width: 2),
+      ),
     ),
     scrollbarTheme: ScrollbarThemeData(
       thickness: WidgetStateProperty.all(6),
       thumbColor: WidgetStateProperty.all(TlomColors.border),
     ),
-    datePickerTheme: const DatePickerThemeData(backgroundColor: TlomColors.surfaceElevated),
-    timePickerTheme: const TimePickerThemeData(backgroundColor: TlomColors.surfaceElevated),
+    datePickerTheme: const DatePickerThemeData(
+      backgroundColor: TlomColors.surfaceElevated,
+    ),
+    timePickerTheme: const TimePickerThemeData(
+      backgroundColor: TlomColors.surfaceElevated,
+    ),
     focusColor: TlomColors.cyan.withValues(alpha: 0.18),
   );
 }

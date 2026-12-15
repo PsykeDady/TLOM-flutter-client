@@ -26,16 +26,25 @@ class CampaignsTab extends StatelessWidget {
           children: [
             for (final campaign in packages.campaigns)
               () {
-                final missions = getCampaignMissions(campaign, packages.missions);
+                final missions = getCampaignMissions(
+                  campaign,
+                  packages.missions,
+                );
                 return GameCard(
                   key: ValueKey(campaign.id),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     spacing: Space.s2,
                     children: [
-                      SplitLine(start: CardTitle(campaign.name), end: TypeBadge(t('campaigns.personal'))),
-                      if (campaign.description.isNotEmpty) Text(campaign.description, style: TlomText.muted),
-                      Eyebrow(t('campaigns.missions', {'count': missions.length})),
+                      SplitLine(
+                        start: CardTitle(campaign.name),
+                        end: TypeBadge(t('campaigns.personal')),
+                      ),
+                      if (campaign.description.isNotEmpty)
+                        Text(campaign.description, style: TlomText.muted),
+                      Eyebrow(
+                        t('campaigns.missions', {'count': missions.length}),
+                      ),
                       for (final mission in missions)
                         Padding(
                           padding: const EdgeInsets.only(top: Space.s2),
@@ -45,10 +54,20 @@ class CampaignsTab extends StatelessWidget {
                             children: [
                               Text(mission.name, style: TlomText.strong),
                               ProgressDisplay(
-                                progress: getMissionProgress(mission, goals.goals, goals.occurrences),
+                                progress: getMissionProgress(
+                                  mission,
+                                  goals.goals,
+                                  goals.occurrences,
+                                ),
                                 label: '${mission.name} progress',
                               ),
-                              RewardBadges(rewards: getMissionRewardBadges(mission, goals.goals), currencies: goals.currencies),
+                              RewardBadges(
+                                rewards: getMissionRewardBadges(
+                                  mission,
+                                  goals.goals,
+                                ),
+                                currencies: goals.currencies,
+                              ),
                             ],
                           ),
                         ),

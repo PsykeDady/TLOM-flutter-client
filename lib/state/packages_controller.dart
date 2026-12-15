@@ -35,32 +35,50 @@ class PackagesController extends ChangeNotifier {
   }
 
   void load() {
-    _api.packages().then((value) => _set(() => catalog = value)).catchError((_) {});
+    _api
+        .packages()
+        .then((value) => _set(() => catalog = value))
+        .catchError((_) {});
     _api.journey().then(applyJourney).catchError((_) {});
-    _api.stores().then((value) => _set(() => storeCatalog = value)).catchError((_) {});
+    _api
+        .stores()
+        .then((value) => _set(() => storeCatalog = value))
+        .catchError((_) {});
   }
 
   void applyJourney(Journey value) => _set(() => journey = value);
 
   Future<void> refresh() async {
-    final (nextJourney, nextStores) = await (_api.journey(), _api.stores()).wait;
+    final (nextJourney, nextStores) = await (
+      _api.journey(),
+      _api.stores(),
+    ).wait;
     _set(() {
       journey = nextJourney;
       storeCatalog = nextStores;
     });
   }
 
-  PackageInstallation? installationOf(PackageDefinition definition) => installations
-      .where((item) => item.packageId == definition.id && item.packageVersion == definition.version)
-      .firstOrNull;
+  PackageInstallation? installationOf(PackageDefinition definition) =>
+      installations
+          .where(
+            (item) =>
+                item.packageId == definition.id &&
+                item.packageVersion == definition.version,
+          )
+          .firstOrNull;
 
-  bool isInstalled(PackageDefinition definition) => installationOf(definition) != null;
+  bool isInstalled(PackageDefinition definition) =>
+      installationOf(definition) != null;
 
   /// Returns the error codes (empty on success).
-  Future<List<String>> installPackage(String packageId, [Map<String, int> values = const {}]) =>
-      _mutate(() => _api.installPackage(packageId, values));
+  Future<List<String>> installPackage(
+    String packageId, [
+    Map<String, int> values = const {},
+  ]) => _mutate(() => _api.installPackage(packageId, values));
 
-  Future<List<String>> uninstallPackage(String packageId) => _mutate(() => _api.uninstallPackage(packageId));
+  Future<List<String>> uninstallPackage(String packageId) =>
+      _mutate(() => _api.uninstallPackage(packageId));
 
   Future<List<String>> _mutate(Future<void> Function() action) async {
     try {

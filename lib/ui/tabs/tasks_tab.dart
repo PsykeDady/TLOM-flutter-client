@@ -10,8 +10,12 @@ import '../widgets.dart';
 
 /// Routines and one-shot activities share one page.
 class TasksTab extends StatelessWidget {
-  const TasksTab.routines({super.key}) : goalType = GoalType.routines, _prefix = 'routines';
-  const TasksTab.oneshots({super.key}) : goalType = GoalType.oneshots, _prefix = 'oneshots';
+  const TasksTab.routines({super.key})
+    : goalType = GoalType.routines,
+      _prefix = 'routines';
+  const TasksTab.oneshots({super.key})
+    : goalType = GoalType.oneshots,
+      _prefix = 'oneshots';
 
   final String goalType;
   final String _prefix;
@@ -21,7 +25,11 @@ class TasksTab extends StatelessWidget {
     final t = context.t;
     final locale = context.locale;
     final goals = context.watch<GoalsController>();
-    final tasks = getGoalOccurrenceItems(goals.goals, goals.occurrences, goalType);
+    final tasks = getGoalOccurrenceItems(
+      goals.goals,
+      goals.occurrences,
+      goalType,
+    );
     final scheduled = goalType == GoalType.oneshots;
 
     return GamePage(
@@ -42,9 +50,15 @@ class TasksTab extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SplitLine(start: CardTitle(goal.name), end: OccurrenceStatusBadge(occurrence)),
+                      SplitLine(
+                        start: CardTitle(goal.name),
+                        end: OccurrenceStatusBadge(occurrence),
+                      ),
                       if (goal.description.isNotEmpty)
-                        Padding(padding: const EdgeInsets.only(top: Space.s2), child: Text(goal.description, style: TlomText.muted)),
+                        Padding(
+                          padding: const EdgeInsets.only(top: Space.s2),
+                          child: Text(goal.description, style: TlomText.muted),
+                        ),
                       Padding(
                         padding: const EdgeInsets.only(top: Space.s1),
                         child: Text.rich(
@@ -53,20 +67,43 @@ class TasksTab extends StatelessWidget {
                             style: TlomText.mutedSmall,
                             children: [
                               TextSpan(
-                                text: formatDateTime(occurrence.occursAt, locale) ?? t('common.notScheduled'),
+                                text:
+                                    formatDateTime(
+                                      occurrence.occursAt,
+                                      locale,
+                                    ) ??
+                                    t('common.notScheduled'),
                                 style: TlomText.strong,
                               ),
                             ],
                           ),
                         ),
                       ),
-                      RewardBadges(rewards: goal.rewards, currencies: goals.currencies),
+                      RewardBadges(
+                        rewards: goal.rewards,
+                        currencies: goals.currencies,
+                      ),
                       if (occurrence.pending)
                         TaskActions(
                           children: [
-                            GameButton(label: '✓ ${t('common.complete')}', compact: true, onPressed: () => goals.completeGoalOccurrence(occurrence.id)),
-                            GameButton.secondary(label: t('common.skip'), compact: true, onPressed: () => goals.skipGoalOccurrence(occurrence.id)),
-                            GameButton.secondary(label: t('common.remind'), compact: true, onPressed: () => goals.postponeGoalOccurrence(occurrence.id)),
+                            GameButton(
+                              label: '✓ ${t('common.complete')}',
+                              compact: true,
+                              onPressed: () =>
+                                  goals.completeGoalOccurrence(occurrence.id),
+                            ),
+                            GameButton.secondary(
+                              label: t('common.skip'),
+                              compact: true,
+                              onPressed: () =>
+                                  goals.skipGoalOccurrence(occurrence.id),
+                            ),
+                            GameButton.secondary(
+                              label: t('common.remind'),
+                              compact: true,
+                              onPressed: () =>
+                                  goals.postponeGoalOccurrence(occurrence.id),
+                            ),
                           ],
                         ),
                     ],
@@ -99,7 +136,12 @@ class TasksTab extends StatelessWidget {
 
 /// New activity form. One-shots pick a date, defaulting to the next quarter hour.
 class AddTaskForm extends StatefulWidget {
-  const AddTaskForm({super.key, required this.title, required this.scheduled, required this.onAdd});
+  const AddTaskForm({
+    super.key,
+    required this.title,
+    required this.scheduled,
+    required this.onAdd,
+  });
   final String title;
   final bool scheduled;
   final void Function(String name, String description, DateTime date) onAdd;
@@ -130,9 +172,20 @@ class _AddTaskFormState extends State<AddTaskForm> {
       lastDate: DateTime(now.year + 10),
     );
     if (date == null || !mounted) return;
-    final time = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(_scheduledAt));
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(_scheduledAt),
+    );
     if (time == null || !mounted) return;
-    setState(() => _scheduledAt = DateTime(date.year, date.month, date.day, time.hour, time.minute));
+    setState(
+      () => _scheduledAt = DateTime(
+        date.year,
+        date.month,
+        date.day,
+        time.hour,
+        time.minute,
+      ),
+    );
   }
 
   void _add(String nameRequired) {
@@ -141,7 +194,11 @@ class _AddTaskFormState extends State<AddTaskForm> {
       setState(() => _error = nameRequired);
       return;
     }
-    widget.onAdd(name, _description.text.trim(), widget.scheduled ? _scheduledAt : DateTime.now());
+    widget.onAdd(
+      name,
+      _description.text.trim(),
+      widget.scheduled ? _scheduledAt : DateTime.now(),
+    );
     Navigator.of(context).pop();
   }
 
@@ -156,11 +213,19 @@ class _AddTaskFormState extends State<AddTaskForm> {
         ModalHeader(widget.title),
         LabeledField(
           label: t('addtask.name'),
-          child: GameTextField(controller: _name, hint: t('addtask.namePlaceholder')),
+          child: GameTextField(
+            controller: _name,
+            hint: t('addtask.namePlaceholder'),
+          ),
         ),
         LabeledField(
           label: t('addtask.description'),
-          child: GameTextField(controller: _description, hint: t('addtask.descriptionPlaceholder'), minLines: 3, maxLines: 5),
+          child: GameTextField(
+            controller: _description,
+            hint: t('addtask.descriptionPlaceholder'),
+            minLines: 3,
+            maxLines: 5,
+          ),
         ),
         if (widget.scheduled)
           LabeledField(
@@ -171,12 +236,30 @@ class _AddTaskFormState extends State<AddTaskForm> {
               onPressed: _pickDate,
             ),
           ),
-        if (_error != null) Text(_error!, style: const TextStyle(color: TlomColors.warning, fontSize: 13.6, fontWeight: FontWeight.w700)),
+        if (_error != null)
+          Text(
+            _error!,
+            style: const TextStyle(
+              color: TlomColors.warning,
+              fontSize: 13.6,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
         Row(
           spacing: Space.s2,
           children: [
-            Expanded(child: GameButton.secondary(label: t('common.cancel'), onPressed: () => Navigator.of(context).pop())),
-            Expanded(child: GameButton(label: t('common.add'), onPressed: () => _add(t('addtask.nameRequired')))),
+            Expanded(
+              child: GameButton.secondary(
+                label: t('common.cancel'),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            ),
+            Expanded(
+              child: GameButton(
+                label: t('common.add'),
+                onPressed: () => _add(t('addtask.nameRequired')),
+              ),
+            ),
           ],
         ),
       ],

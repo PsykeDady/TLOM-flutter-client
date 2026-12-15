@@ -3,12 +3,19 @@ library;
 
 typedef Json = Map<String, dynamic>;
 
-int _int(Object? value, [int fallback = 0]) => value is num ? value.toInt() : fallback;
+int _int(Object? value, [int fallback = 0]) =>
+    value is num ? value.toInt() : fallback;
 int? _intOrNull(Object? value) => value is num ? value.toInt() : null;
-String _str(Object? value, [String fallback = '']) => value is String ? value : fallback;
-List<String> _strings(Object? value) => value is List ? value.whereType<String>().toList() : const [];
-List<T> _list<T>(Object? value, T Function(Json) parse) =>
-    value is List ? value.whereType<Map>().map((item) => parse(item.cast<String, dynamic>())).toList() : <T>[];
+String _str(Object? value, [String fallback = '']) =>
+    value is String ? value : fallback;
+List<String> _strings(Object? value) =>
+    value is List ? value.whereType<String>().toList() : const [];
+List<T> _list<T>(Object? value, T Function(Json) parse) => value is List
+    ? value
+          .whereType<Map>()
+          .map((item) => parse(item.cast<String, dynamic>()))
+          .toList()
+    : <T>[];
 
 abstract final class GoalType {
   static const routines = 'ROUTINES';
@@ -33,15 +40,23 @@ abstract final class MissionProgressStrategy {
 
 class Currency {
   const Currency({required this.id, required this.name, required this.symbol});
-  factory Currency.fromJson(Json json) =>
-      Currency(id: _str(json['id']), name: _str(json['name']), symbol: _str(json['symbol']));
+  factory Currency.fromJson(Json json) => Currency(
+    id: _str(json['id']),
+    name: _str(json['name']),
+    symbol: _str(json['symbol']),
+  );
   final String id;
   final String name;
   final String symbol;
 }
 
 class Reward {
-  const Reward({required this.id, required this.type, this.currencyId, required this.amount});
+  const Reward({
+    required this.id,
+    required this.type,
+    this.currencyId,
+    required this.amount,
+  });
   factory Reward.fromJson(Json json) => Reward(
     id: _str(json['id']),
     type: _str(json['type']),
@@ -101,13 +116,14 @@ class GoalOccurrence {
 
   bool get pending => status == OccurrenceStatus.pending;
 
-  GoalOccurrence copyWith({String? status, DateTime? remindAt}) => GoalOccurrence(
-    id: id,
-    goalId: goalId,
-    occursAt: occursAt,
-    status: status ?? this.status,
-    remindAt: remindAt ?? this.remindAt,
-  );
+  GoalOccurrence copyWith({String? status, DateTime? remindAt}) =>
+      GoalOccurrence(
+        id: id,
+        goalId: goalId,
+        occursAt: occursAt,
+        status: status ?? this.status,
+        remindAt: remindAt ?? this.remindAt,
+      );
 }
 
 class MissionManualProgress {
@@ -132,10 +148,15 @@ class Mission {
       name: _str(json['name']),
       description: _str(json['description']),
       goalIds: _strings(json['goalIds']),
-      progressStrategy: _str(json['progressStrategy'], MissionProgressStrategy.manual),
+      progressStrategy: _str(
+        json['progressStrategy'],
+        MissionProgressStrategy.manual,
+      ),
       progress: progress is Map
           ? MissionManualProgress(
-              current: progress['current'] is num ? progress['current'] as num : 0,
+              current: progress['current'] is num
+                  ? progress['current'] as num
+                  : 0,
               target: progress['target'] is num ? progress['target'] as num : 0,
             )
           : const MissionManualProgress(),
@@ -150,7 +171,12 @@ class Mission {
 }
 
 class Campaign {
-  const Campaign({required this.id, required this.name, this.description = '', this.missionIds = const []});
+  const Campaign({
+    required this.id,
+    required this.name,
+    this.description = '',
+    this.missionIds = const [],
+  });
   factory Campaign.fromJson(Json json) => Campaign(
     id: _str(json['id']),
     name: _str(json['name']),
@@ -165,27 +191,38 @@ class Campaign {
 
 class Price {
   const Price({required this.currencyId, required this.amount});
-  factory Price.fromJson(Json json) => Price(currencyId: _str(json['currencyId']), amount: _int(json['amount']));
+  factory Price.fromJson(Json json) =>
+      Price(currencyId: _str(json['currencyId']), amount: _int(json['amount']));
   final String currencyId;
   final int amount;
 }
 
 class Store {
   const Store({required this.id, required this.name, this.itemIds = const []});
-  factory Store.fromJson(Json json) =>
-      Store(id: _str(json['id']), name: _str(json['name']), itemIds: _strings(json['itemIds']));
+  factory Store.fromJson(Json json) => Store(
+    id: _str(json['id']),
+    name: _str(json['name']),
+    itemIds: _strings(json['itemIds']),
+  );
   final String id;
   final String name;
   final List<String> itemIds;
 }
 
 class StoreItem {
-  const StoreItem({required this.id, required this.name, this.description = '', required this.price});
+  const StoreItem({
+    required this.id,
+    required this.name,
+    this.description = '',
+    required this.price,
+  });
   factory StoreItem.fromJson(Json json) => StoreItem(
     id: _str(json['id']),
     name: _str(json['name']),
     description: _str(json['description']),
-    price: Price.fromJson((json['price'] as Map? ?? const {}).cast<String, dynamic>()),
+    price: Price.fromJson(
+      (json['price'] as Map? ?? const {}).cast<String, dynamic>(),
+    ),
   );
   final String id;
   final String name;
@@ -207,7 +244,9 @@ class Purchase {
     requestId: _str(json['requestId']),
     storeId: _str(json['storeId']),
     storeItemId: _str(json['storeItemId']),
-    price: Price.fromJson((json['price'] as Map? ?? const {}).cast<String, dynamic>()),
+    price: Price.fromJson(
+      (json['price'] as Map? ?? const {}).cast<String, dynamic>(),
+    ),
     purchasedAt: DateTime.tryParse(_str(json['purchasedAt'])),
   );
   final String id;
@@ -221,7 +260,11 @@ class Purchase {
 class WalletBalance {
   const WalletBalance({required this.currency, required this.balance});
   factory WalletBalance.fromJson(Json json) => WalletBalance(
-    currency: Currency(id: _str(json['currencyId']), name: _str(json['name']), symbol: _str(json['symbol'])),
+    currency: Currency(
+      id: _str(json['currencyId']),
+      name: _str(json['name']),
+      symbol: _str(json['symbol']),
+    ),
     balance: _int(json['balance']),
   );
   final Currency currency;
@@ -313,7 +356,8 @@ class PackageInstallation {
     id: _str(json['id']),
     packageId: _str(json['packageId']),
     packageVersion: _str(json['packageVersion']),
-    configuration: (json['configuration'] as Map? ?? const {}).cast<String, dynamic>(),
+    configuration: (json['configuration'] as Map? ?? const {})
+        .cast<String, dynamic>(),
   );
   final String id;
   final String packageId;
@@ -356,8 +400,9 @@ class StoreCatalog {
   final List<StoreItem> storeItems;
 }
 
-List<WalletBalance> walletBalancesFromJson(Object? wallet) =>
-    wallet is Map ? _list(wallet['balances'], WalletBalance.fromJson) : const [];
+List<WalletBalance> walletBalancesFromJson(Object? wallet) => wallet is Map
+    ? _list(wallet['balances'], WalletBalance.fromJson)
+    : const [];
 
 class Challenge {
   const Challenge({
@@ -454,7 +499,11 @@ class AvatarSlotDefinition {
 typedef AvatarSelection = Map<String, String?>;
 
 class PlayerProfile {
-  const PlayerProfile({required this.id, required this.displayName, required this.avatar});
+  const PlayerProfile({
+    required this.id,
+    required this.displayName,
+    required this.avatar,
+  });
   final String id;
   final String displayName;
   final AvatarSelection avatar;

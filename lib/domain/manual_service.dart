@@ -35,17 +35,32 @@ String localized(Object? field, String locale) {
 }
 
 List<Json> manualEntries(Json section) =>
-    (section['entries'] as List? ?? const []).whereType<Map>().map((entry) => entry.cast<String, dynamic>()).toList();
+    (section['entries'] as List? ?? const [])
+        .whereType<Map>()
+        .map((entry) => entry.cast<String, dynamic>())
+        .toList();
 
 /// Sections filtered to the entries matching every token of [query]; empty sections are dropped.
-List<Json> searchManual(List<Json> sections, String query, [String locale = 'en']) {
-  final tokens = normalizeSearchText(query).split(' ').where((token) => token.isNotEmpty).toList();
+List<Json> searchManual(
+  List<Json> sections,
+  String query, [
+  String locale = 'en',
+]) {
+  final tokens = normalizeSearchText(query)
+      .split(' ')
+      .where((token) => token.isNotEmpty)
+      .toList();
   if (tokens.isEmpty) return sections;
   final result = <Json>[];
   for (final section in sections) {
-    final sectionText = normalizeSearchText('${localized(section['title'], locale)} ${section['id']}');
+    final sectionText = normalizeSearchText(
+      '${localized(section['title'], locale)} ${section['id']}',
+    );
     final entries = manualEntries(section).where((entry) {
-      final text = '$sectionText ${normalizeSearchText('${localized(entry['title'], locale)} ${localized(entry['body'], locale)}')}';
+      final entryText = normalizeSearchText(
+        '${localized(entry['title'], locale)} ${localized(entry['body'], locale)}',
+      );
+      final text = '$sectionText $entryText';
       return tokens.every(text.contains);
     }).toList();
     if (entries.isNotEmpty) result.add({...section, 'entries': entries});

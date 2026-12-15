@@ -11,28 +11,60 @@ The server is a separate application installed from the workspace root (`TLOM-se
 
 | Target  | Host    | Needs |
 |---------|---------|-------|
-| Linux   | Linux   | Flutter 3.50+, clang, cmake, ninja, GTK 3, libsecret |
-| Android | any     | Flutter, Android SDK 36, JDK 21 (**not GraalVM**: its `jlink` breaks the Gradle build) |
-| Windows | Windows | Flutter, Visual Studio 2022 "Desktop development with C++" **+ C++ ATL** component |
-| macOS / iOS | macOS | Flutter, Xcode, CocoaPods |
+| Linux   | Linux   | FVM (Flutter 3.50.3), clang, cmake, ninja, GTK 3, libsecret |
+| Android | any     | FVM (Flutter 3.50.3), Android SDK 36, JDK 21 (**not GraalVM**: its `jlink` breaks the Gradle build) |
+| Windows | Windows | FVM (Flutter 3.50.3), Visual Studio 2022 "Desktop development with C++" **+ C++ ATL** component |
+| macOS / iOS | macOS | FVM (Flutter 3.50.3), Xcode, CocoaPods |
 
 Flutter does not cross-compile desktop targets: each desktop binary must be built on its own OS.
 
-## Install (Linux)
+## Development setup (FVM)
+
+Flutter is managed with [FVM](https://fvm.app/) and pinned in `.fvmrc` (**3.50.3**). FVM is the
+standard way to develop this client; do not rely on a globally installed Flutter.
 
 ```sh
-./install.sh                  # system-wide in /usr/local (sudo only to copy files)
+fvm install              # install the SDK pinned in .fvmrc (once per machine)
+fvm flutter pub get
+fvm flutter analyze
+fvm flutter test
+fvm flutter run -d linux # run the client on Linux
+```
+
+The install/build scripts prefer `fvm flutter` automatically when FVM is available and `.fvmrc`
+exists; on a machine without FVM they fall back to `flutter` on `PATH`, `FLUTTER_HOME`, or
+`~/development/flutter`. `TLOM_FLUTTER=/path/to/flutter` forces a specific binary.
+
+## Install and artifacts
+
+```sh
+./install.sh                  # build current platform; on Linux install in /usr/local
 ./install.sh --local          # per-user in ~/.local, no sudo
 ./install.sh --prefix=DIR     # custom prefix
-./install.sh --bundle         # build dist/tlom-client-<version>-linux-<arch>/ + .tar.gz
+./install.sh --bundle         # build artifacts under dist/ without installing
+./install.sh --all-platforms  # build every platform supported by the current host
 ./install.sh -U               # uninstall (same --local/--prefix as the install)
 ```
 
-Useful options: `--no-build` reuses `build/linux/<arch>/release/bundle`; `--dry-run` prints the plan.
+By default only the **current platform** is built: Linux on Linux, Windows on Windows, macOS on
+macOS. Flutter desktop targets cannot be cross-compiled; `--all-platforms` builds every target the
+host can build:
+
+| Host    | `--all-platforms` targets | Artifacts |
+|---------|---------------------------|-----------|
+| Linux   | linux, android            | `dist/tlom-client-<ver>-linux-<arch>/` + `.tar.gz`, `dist/tlom-client-<ver>-android.apk` |
+| Windows | windows, android          | `dist/tlom-client-<ver>-windows-x64.zip`, `dist/tlom-client-<ver>-android.apk` |
+| macOS   | macos, ios, android       | macOS `.zip`, iOS `.ipa`, Android `.apk` |
+
+Installation of the desktop client is supported on Linux: `<prefix>/bin/tlom-client`,
+`<prefix>/lib/tlom-client/`, desktop entry `tlom-client.desktop` and icon `tlom-client.png` under
+`<prefix>/share/`. On other hosts the installer only builds artifacts. A Linux bundle produced by
+`--bundle` contains `install.sh`, so it installs without Flutter.
+
+Other options: `--no-build` reuses existing build outputs; `--dry-run` prints the plan.
 Optional server defaults passed as `--dart-define`: `TLOM_API_URL`, `TLOM_OIDC_AUTHORITY`,
 `TLOM_OIDC_CLIENT_ID`, `TLOM_DEV_TOOLS` (read from the environment when running the installer).
-Installed files: `<prefix>/bin/tlom-client`, `<prefix>/lib/tlom-client/`, desktop entry and icon under
-`<prefix>/share/`. A bundle produced by `--bundle` contains `install.sh`, so it installs without Flutter.
+The workspace-root `install.sh` runs the server installer and this one in sequence.
 
 ## Build
 
@@ -46,8 +78,9 @@ powershell -ExecutionPolicy Bypass -File tool\build_windows.ps1   # on Windows â
 ```
 
 `tool/ci/github-windows.yml` is a ready-to-copy GitHub Actions workflow for the Windows build (never run yet).
+`tool/build.sh` and `tool/build_windows.ps1` use `fvm flutter` when FVM is installed and `.fvmrc` is present.
 
-Apple (on a Mac): `flutter build macos --release`, `flutter build ipa --release` (set your signing team in Xcode first).
+Apple (on a Mac): `fvm flutter build macos --release`, `fvm flutter build ipa --release` (set your signing team in Xcode first).
 On macOS, if saving the session fails, add the `keychain-access-groups` entitlement in `macos/Runner/*.entitlements`
 (needs a signing identity); without it the app still works but asks to sign in at every start.
 
@@ -94,10 +127,13 @@ tool/register_keycloak_client.sh --keycloak http://localhost:8180   # asks for t
 
 ## Development
 
+All Flutter commands go through FVM (see "Development setup (FVM)"):
+
 ```sh
-flutter test                                   # unit + widget tests (fake backend from test/fixtures/server.json)
-TLOM_SHOTS=/tmp/shots flutter test --update-goldens test/app_test.dart   # also writes a PNG of every screen
-TLOM_E2E=1 flutter test test/e2e               # against a real stack; see the header of live_server_test.dart
+fvm flutter analyze                            # static analysis
+fvm flutter test                               # unit + widget tests (fake backend from test/fixtures/server.json)
+TLOM_SHOTS=/tmp/shots fvm flutter test --update-goldens test/app_test.dart   # also writes a PNG of every screen
+TLOM_E2E=1 fvm flutter test test/e2e           # against a real stack; see the header of live_server_test.dart
 ```
 
 Translations and the manual are the canonical JSON assets `assets/i18n/{en,it}.json` and `assets/manual.json`:

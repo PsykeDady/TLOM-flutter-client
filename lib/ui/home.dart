@@ -34,14 +34,35 @@ abstract final class Tabs {
 /// Navigation order: Today, Runs, Missions, Campaigns, Store, Packages, Party, Manual (+ hidden Settings).
 const sections = [
   NavSection(name: Tabs.today, labelKey: 'nav.today', icon: Icons.auto_awesome),
-  NavSection(name: Tabs.challenges, labelKey: 'nav.runs', icon: Icons.local_fire_department),
+  NavSection(
+    name: Tabs.challenges,
+    labelKey: 'nav.runs',
+    icon: Icons.local_fire_department,
+  ),
   NavSection(name: Tabs.missions, labelKey: 'nav.missions', icon: Icons.adjust),
   NavSection(name: Tabs.campaigns, labelKey: 'nav.campaigns', icon: Icons.flag),
-  NavSection(name: Tabs.store, labelKey: 'nav.store', icon: Icons.diamond_outlined),
-  NavSection(name: Tabs.packages, labelKey: 'nav.packages', icon: Icons.view_list),
+  NavSection(
+    name: Tabs.store,
+    labelKey: 'nav.store',
+    icon: Icons.diamond_outlined,
+  ),
+  NavSection(
+    name: Tabs.packages,
+    labelKey: 'nav.packages',
+    icon: Icons.view_list,
+  ),
   NavSection(name: Tabs.party, labelKey: 'nav.party', icon: Icons.groups),
-  NavSection(name: Tabs.manual, labelKey: 'nav.manual', icon: Icons.help_outline),
-  NavSection(name: Tabs.settings, labelKey: 'nav.settings', icon: Icons.person, hidden: true),
+  NavSection(
+    name: Tabs.manual,
+    labelKey: 'nav.manual',
+    icon: Icons.help_outline,
+  ),
+  NavSection(
+    name: Tabs.settings,
+    labelKey: 'nav.settings',
+    icon: Icons.person,
+    hidden: true,
+  ),
 ];
 
 /// Player-scoped state for a signed-in session.
@@ -58,8 +79,10 @@ class HomeScope extends StatefulWidget {
 
 class _HomeScopeState extends State<HomeScope> {
   late final PlayerController _player = PlayerController(widget.api)..load();
-  late final PackagesController _packages = PackagesController(widget.api)..load();
-  late final GoalsController _goals = GoalsController(widget.api, _packages)..load();
+  late final PackagesController _packages = PackagesController(widget.api)
+    ..load();
+  late final GoalsController _goals = GoalsController(widget.api, _packages)
+    ..load();
 
   @override
   void dispose() {

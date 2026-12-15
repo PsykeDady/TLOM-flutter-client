@@ -39,7 +39,8 @@ class _TlomAppState extends State<TlomApp> with WidgetsBindingObserver {
   }
 
   @override
-  void didChangeLocales(List<Locale>? locales) => widget.localization.deviceLocaleChanged();
+  void didChangeLocales(List<Locale>? locales) =>
+      widget.localization.deviceLocaleChanged();
 
   /// Signing in/out or reloading swaps the whole Player scope: close any dialog that belonged to the old one.
   void _onSession() {
@@ -55,7 +56,9 @@ class _TlomAppState extends State<TlomApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) => MultiProvider(
     providers: [
       ChangeNotifierProvider<SessionController>.value(value: widget.session),
-      ChangeNotifierProvider<LocalizationController>.value(value: widget.localization),
+      ChangeNotifierProvider<LocalizationController>.value(
+        value: widget.localization,
+      ),
     ],
     builder: (context, _) {
       final session = context.watch<SessionController>();
@@ -67,10 +70,13 @@ class _TlomAppState extends State<TlomApp> with WidgetsBindingObserver {
         debugShowCheckedModeBanner: false,
         theme: buildTlomTheme(),
         locale: Locale(localization.locale),
-        supportedLocales: [for (final locale in supportedLocales) Locale(locale)],
+        supportedLocales: [
+          for (final locale in supportedLocales) Locale(locale),
+        ],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        builder: (context, child) =>
-            session.ready && session.logged ? HomeScope(key: scopeKey, api: session.api, child: child!) : child!,
+        builder: (context, child) => session.ready && session.logged
+            ? HomeScope(key: scopeKey, api: session.api, child: child!)
+            : child!,
         home: !session.ready
             ? const ColoredBox(color: TlomColors.background)
             : session.logged

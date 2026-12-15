@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tlom_client/i18n/messages.dart';
 
 Map<String, String> catalog(String locale) => {
-  ...(jsonDecode(File('assets/i18n/$locale.json').readAsStringSync()) as Map).cast<String, String>(),
+  ...(jsonDecode(File('assets/i18n/$locale.json').readAsStringSync()) as Map)
+      .cast<String, String>(),
   ...?nativeMessages[locale],
 };
 
@@ -18,14 +19,22 @@ void main() {
 
   test('every key exists in both locales (synced catalogs and native-only strings)', () {
     expect(messages['it']!.keys.toSet(), messages['en']!.keys.toSet());
-    expect(nativeMessages['it']!.keys.toSet(), nativeMessages['en']!.keys.toSet());
+    expect(
+      nativeMessages['it']!.keys.toSet(),
+      nativeMessages['en']!.keys.toSet(),
+    );
   });
 
   test('placeholders match between locales', () {
     final placeholder = RegExp(r'\{(\w+)\}');
-    Set<String> names(String text) => placeholder.allMatches(text).map((match) => match[1]!).toSet();
+    Set<String> names(String text) =>
+        placeholder.allMatches(text).map((match) => match[1]!).toSet();
     for (final key in messages['en']!.keys) {
-      expect(names(messages['it']![key]!), names(messages['en']![key]!), reason: key);
+      expect(
+        names(messages['it']![key]!),
+        names(messages['en']![key]!),
+        reason: key,
+      );
     }
   });
 

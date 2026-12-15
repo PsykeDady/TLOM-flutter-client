@@ -18,7 +18,10 @@ class TodayTab extends StatelessWidget {
     final goals = context.watch<GoalsController>();
     final items = getGoalOccurrenceItems(goals.goals, goals.occurrences);
     // Stable partition: pending occurrences first, resolved ones after, original order kept inside each group.
-    final occurrences = [...items.where((item) => item.occurrence.pending), ...items.where((item) => !item.occurrence.pending)];
+    final occurrences = [
+      ...items.where((item) => item.occurrence.pending),
+      ...items.where((item) => !item.occurrence.pending),
+    ];
     final completion = goals.lastCompletion;
 
     return GamePage(
@@ -32,10 +35,19 @@ class TodayTab extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SplitLine(
-                  start: Text(t('today.completed', {'name': completion.goalName}), style: TlomText.strong),
-                  end: GameButton.secondary(label: t('common.close'), onPressed: goals.dismissCompletion),
+                  start: Text(
+                    t('today.completed', {'name': completion.goalName}),
+                    style: TlomText.strong,
+                  ),
+                  end: GameButton.secondary(
+                    label: t('common.close'),
+                    onPressed: goals.dismissCompletion,
+                  ),
                 ),
-                RewardBadges(rewards: completion.rewards, currencies: goals.currencies),
+                RewardBadges(
+                  rewards: completion.rewards,
+                  currencies: goals.currencies,
+                ),
               ],
             ),
           ),
@@ -53,21 +65,46 @@ class TodayTab extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          TypeBadge(goal.goalType == GoalType.routines ? t('goal.type.routine') : t('goal.type.oneshot')),
+                          TypeBadge(
+                            goal.goalType == GoalType.routines
+                                ? t('goal.type.routine')
+                                : t('goal.type.oneshot'),
+                          ),
                           OccurrenceStatusBadge(occurrence),
                         ],
                       ),
                       const SizedBox(height: Space.s3),
                       CardTitle(goal.name),
                       if (goal.description.isNotEmpty)
-                        Padding(padding: const EdgeInsets.only(top: Space.s2), child: Text(goal.description, style: TlomText.muted)),
-                      RewardBadges(rewards: goal.rewards, currencies: goals.currencies),
+                        Padding(
+                          padding: const EdgeInsets.only(top: Space.s2),
+                          child: Text(goal.description, style: TlomText.muted),
+                        ),
+                      RewardBadges(
+                        rewards: goal.rewards,
+                        currencies: goals.currencies,
+                      ),
                       if (occurrence.pending)
                         TaskActions(
                           children: [
-                            GameButton(label: t('common.complete'), compact: true, onPressed: () => goals.completeGoalOccurrence(occurrence.id)),
-                            GameButton.secondary(label: t('common.skip'), compact: true, onPressed: () => goals.skipGoalOccurrence(occurrence.id)),
-                            GameButton.secondary(label: t('common.remind'), compact: true, onPressed: () => goals.postponeGoalOccurrence(occurrence.id)),
+                            GameButton(
+                              label: t('common.complete'),
+                              compact: true,
+                              onPressed: () =>
+                                  goals.completeGoalOccurrence(occurrence.id),
+                            ),
+                            GameButton.secondary(
+                              label: t('common.skip'),
+                              compact: true,
+                              onPressed: () =>
+                                  goals.skipGoalOccurrence(occurrence.id),
+                            ),
+                            GameButton.secondary(
+                              label: t('common.remind'),
+                              compact: true,
+                              onPressed: () =>
+                                  goals.postponeGoalOccurrence(occurrence.id),
+                            ),
                           ],
                         ),
                     ],
@@ -79,8 +116,18 @@ class TodayTab extends StatelessWidget {
         Row(
           spacing: Space.s2,
           children: [
-            Expanded(child: GameButton.secondary(label: t('today.allRoutines'), onPressed: () => onNavigate(Tabs.routines))),
-            Expanded(child: GameButton.secondary(label: t('today.allOneshots'), onPressed: () => onNavigate(Tabs.oneshots))),
+            Expanded(
+              child: GameButton.secondary(
+                label: t('today.allRoutines'),
+                onPressed: () => onNavigate(Tabs.routines),
+              ),
+            ),
+            Expanded(
+              child: GameButton.secondary(
+                label: t('today.allOneshots'),
+                onPressed: () => onNavigate(Tabs.oneshots),
+              ),
+            ),
             const Spacer(),
           ],
         ),

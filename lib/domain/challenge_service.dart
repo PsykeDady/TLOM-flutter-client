@@ -37,7 +37,8 @@ int elapsedSeconds(Object? startedAt, [DateTime? now]) {
   return seconds < 0 ? 0 : seconds;
 }
 
-bool isRecordBeaten(num currentRunSeconds, num? highScoreSeconds) => currentRunSeconds > (highScoreSeconds ?? 0);
+bool isRecordBeaten(num currentRunSeconds, num? highScoreSeconds) =>
+    currentRunSeconds > (highScoreSeconds ?? 0);
 
 class CheckpointView {
   const CheckpointView({
@@ -60,7 +61,10 @@ CheckpointView checkpointView({
   num? checkpointRewardXp,
   bool checkpointAwarded = false,
 }) {
-  final configured = checkpointSeconds != null && checkpointSeconds.isFinite && checkpointSeconds > 0;
+  final configured =
+      checkpointSeconds != null &&
+      checkpointSeconds.isFinite &&
+      checkpointSeconds > 0;
   final reached = configured && currentRunSeconds >= checkpointSeconds;
   final rewardXp = (checkpointRewardXp ?? 0).toInt();
   return CheckpointView(
@@ -84,7 +88,8 @@ int? durationToSeconds(Object? amount, [String unit = 'days']) {
 ({int amount, String unit}) splitDuration(Object? seconds) {
   final total = _wholeSeconds(seconds);
   if (total == 0) return (amount: 0, unit: 'minutes');
-  if (total % secondsPerDay == 0) return (amount: total ~/ secondsPerDay, unit: 'days');
+  if (total % secondsPerDay == 0)
+    return (amount: total ~/ secondsPerDay, unit: 'days');
   if (total % 3600 == 0) return (amount: total ~/ 3600, unit: 'hours');
   final minutes = (total / 60).round();
   return (amount: minutes < 1 ? 1 : minutes, unit: 'minutes');

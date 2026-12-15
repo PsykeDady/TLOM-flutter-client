@@ -43,26 +43,44 @@ class LoginScreen extends StatelessWidget {
                       Eyebrow(t('app.name')),
                       Semantics(
                         header: true,
-                        child: Text(t('login.title'), style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
+                        child: Text(
+                          t('login.title'),
+                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       ),
                       const SizedBox(height: Space.s3),
                       Text(t('login.hint'), style: TlomText.muted),
                       const SizedBox(height: Space.s4),
-                      if (error != null) Notice(warning: true, child: Text(error)),
+                      if (error != null)
+                        Notice(warning: true, child: Text(error)),
                       if (session.loggingIn && session.canCancelLogin) ...[
                         Notice(child: Text(t('login.waiting'))),
-                        GameButton.secondary(label: t('login.cancel'), onPressed: session.cancelLogin),
+                        GameButton.secondary(
+                          label: t('login.cancel'),
+                          onPressed: session.cancelLogin,
+                        ),
                       ] else
-                        GameButton(label: t('login.signIn'), onPressed: session.loggingIn ? null : session.login),
+                        GameButton(
+                          label: t('login.signIn'),
+                          onPressed: session.loggingIn ? null : session.login,
+                        ),
                       const SizedBox(height: Space.s3),
                       Align(
                         child: TextButton.icon(
                           onPressed: session.loggingIn
                               ? null
-                              : () => showGameModal<void>(context, builder: (_) => const ServerSettingsForm()),
+                              : () => showGameModal<void>(
+                                  context,
+                                  builder: (_) => const ServerSettingsForm(),
+                                ),
                           icon: const Icon(Icons.dns_outlined, size: 18),
                           label: Text(t('server.open')),
-                          style: TextButton.styleFrom(foregroundColor: TlomColors.muted),
+                          style: TextButton.styleFrom(
+                            foregroundColor: TlomColors.muted,
+                          ),
                         ),
                       ),
                     ],
@@ -116,7 +134,11 @@ class _ServerSettingsFormState extends State<ServerSettingsForm> {
   });
 
   Future<void> _save() async {
-    final config = ServerConfig(apiUrl: _apiUrl.text, oidcAuthority: _authority.text, oidcClientId: _clientId.text).normalized();
+    final config = ServerConfig(
+      apiUrl: _apiUrl.text,
+      oidcAuthority: _authority.text,
+      oidcClientId: _clientId.text,
+    ).normalized();
     if (!config.valid) {
       setState(() => _invalid = true);
       return;
@@ -138,19 +160,46 @@ class _ServerSettingsFormState extends State<ServerSettingsForm> {
         Text(t('server.hint'), style: TlomText.muted),
         LabeledField(
           label: t('server.apiUrl'),
-          child: GameTextField(controller: _apiUrl, keyboardType: TextInputType.url, autocorrect: false, hint: 'https://…/api/v1'),
+          child: GameTextField(
+            controller: _apiUrl,
+            keyboardType: TextInputType.url,
+            autocorrect: false,
+            hint: 'https://…/api/v1',
+          ),
         ),
         LabeledField(
           label: t('server.authority'),
-          child: GameTextField(controller: _authority, keyboardType: TextInputType.url, autocorrect: false, hint: 'https://…/realms/tlom'),
+          child: GameTextField(
+            controller: _authority,
+            keyboardType: TextInputType.url,
+            autocorrect: false,
+            hint: 'https://…/realms/tlom',
+          ),
         ),
-        LabeledField(label: t('server.clientId'), child: GameTextField(controller: _clientId, autocorrect: false)),
-        if (_invalid) Text(t('server.invalid'), style: const TextStyle(color: TlomColors.warning, fontWeight: FontWeight.w700)),
+        LabeledField(
+          label: t('server.clientId'),
+          child: GameTextField(controller: _clientId, autocorrect: false),
+        ),
+        if (_invalid)
+          Text(
+            t('server.invalid'),
+            style: const TextStyle(
+              color: TlomColors.warning,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
         Row(
           spacing: Space.s2,
           children: [
-            Expanded(child: GameButton.secondary(label: t('server.reset'), onPressed: () => _fill(ServerConfig.defaults()))),
-            Expanded(child: GameButton(label: t('server.save'), onPressed: _save)),
+            Expanded(
+              child: GameButton.secondary(
+                label: t('server.reset'),
+                onPressed: () => _fill(ServerConfig.defaults()),
+              ),
+            ),
+            Expanded(
+              child: GameButton(label: t('server.save'), onPressed: _save),
+            ),
           ],
         ),
       ],

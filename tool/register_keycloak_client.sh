@@ -18,16 +18,37 @@ CLIENT_ID=tlom-flutter
 
 while [ $# -gt 0 ]; do
 	case $1 in
-		--keycloak) KEYCLOAK=${2%/}; shift 2 ;;
-		--realm) REALM=$2; shift 2 ;;
-		--admin) ADMIN=$2; shift 2 ;;
-		--realm-file) REALM_FILE=$2; shift 2 ;;
-		-h|--help) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
-		*) echo "unknown option: $1" >&2; exit 2 ;;
+		--keycloak)
+			KEYCLOAK=${2%/}
+			shift 2
+			;;
+		--realm)
+			REALM=$2
+			shift 2
+			;;
+		--admin)
+			ADMIN=$2
+			shift 2
+			;;
+		--realm-file)
+			REALM_FILE=$2
+			shift 2
+			;;
+		-h | --help)
+			sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'
+			exit 0
+			;;
+		*)
+			echo "unknown option: $1" >&2
+			exit 2
+			;;
 	esac
 done
 
-[ -f "$REALM_FILE" ] || { echo "realm file not found: $REALM_FILE" >&2; exit 1; }
+[ -f "$REALM_FILE" ] || {
+	echo "realm file not found: $REALM_FILE" >&2
+	exit 1
+}
 if [ -z "${KEYCLOAK_ADMIN_PASSWORD:-}" ]; then
 	read -r -s -p "Keycloak admin password for '$ADMIN': " KEYCLOAK_ADMIN_PASSWORD
 	echo
@@ -45,13 +66,25 @@ PY
 
 token=$(curl -fsS "$KEYCLOAK/realms/master/protocol/openid-connect/token" \
 	--data-urlencode grant_type=password --data-urlencode client_id=admin-cli \
-	--data-urlencode "username=$ADMIN" --data-urlencode "password=$KEYCLOAK_ADMIN_PASSWORD" |
-	python3 -c 'import json, sys; print(json.load(sys.stdin)["access_token"])') ||
-	{ echo "admin login failed on $KEYCLOAK" >&2; exit 1; }
+	--data-urlencode "username=$ADMIN" --data-urlencode "password=$KEYCLOAK_ADMIN_PASSWORD" \
+	| python3 -c '
+import json
+import sys
+print(json.load(sys.stdin)["access_token"])
+') \
+	|| {
+		echo "admin login failed on $KEYCLOAK" >&2
+		exit 1
+	}
 
 api=$KEYCLOAK/admin/realms/$REALM/clients
-existing=$(curl -fsS -H "Authorization: Bearer $token" "$api?clientId=$CLIENT_ID" |
-	python3 -c 'import json, sys; found = json.load(sys.stdin); print(found[0]["id"] if found else "")')
+existing=$(curl -fsS -H "Authorization: Bearer $token" "$api?clientId=$CLIENT_ID" \
+	| python3 -c '
+import json
+import sys
+found = json.load(sys.stdin)
+print(found[0]["id"] if found else "")
+')
 
 if [ -n "$existing" ]; then
 	curl -fsS -X PUT -H "Authorization: Bearer $token" -H 'Content-Type: application/json' --data "$client" "$api/$existing"

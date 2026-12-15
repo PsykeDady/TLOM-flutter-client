@@ -7,10 +7,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 abstract final class BuildConfig {
   static const apiUrl = String.fromEnvironment('TLOM_API_URL');
   static const oidcAuthority = String.fromEnvironment('TLOM_OIDC_AUTHORITY');
-  static const oidcClientId = String.fromEnvironment('TLOM_OIDC_CLIENT_ID', defaultValue: 'tlom-flutter');
+  static const oidcClientId = String.fromEnvironment(
+    'TLOM_OIDC_CLIENT_ID',
+    defaultValue: 'tlom-flutter',
+  );
 
   /// Desktop sign-in listens on `http://127.0.0.1:<port>/callback`; the port must match the Keycloak client.
-  static const loopbackPort = int.fromEnvironment('TLOM_OIDC_LOOPBACK_PORT', defaultValue: 18081);
+  static const loopbackPort = int.fromEnvironment(
+    'TLOM_OIDC_LOOPBACK_PORT',
+    defaultValue: 18081,
+  );
 
   /// Mobile/macOS sign-in returns through this private-use URI scheme (registered per platform).
   static const mobileRedirectUri = String.fromEnvironment(
@@ -22,10 +28,12 @@ abstract final class BuildConfig {
 
   /// Development tools (database reset): explicit `TLOM_DEV_TOOLS=true`, otherwise hidden from release builds.
   /// Remove together with the `it.tlom.dev` backend package.
-  static const devToolsEnabled = _devTools == 'true' || (_devTools != 'false' && !kReleaseMode);
+  static const devToolsEnabled =
+      _devTools == 'true' || (_devTools != 'false' && !kReleaseMode);
 }
 
-bool get isDesktopPlatform => !kIsWeb && (Platform.isLinux || Platform.isWindows);
+bool get isDesktopPlatform =>
+    !kIsWeb && (Platform.isLinux || Platform.isWindows);
 
 /// The Android emulator reaches the development machine through 10.0.2.2, not localhost.
 String get _devHost => !kIsWeb && Platform.isAndroid ? '10.0.2.2' : 'localhost';
@@ -34,19 +42,34 @@ String get _devHost => !kIsWeb && Platform.isAndroid ? '10.0.2.2' : 'localhost';
 /// because a native app (unlike a web client) is not served by the backend it talks to.
 @immutable
 class ServerConfig {
-  const ServerConfig({required this.apiUrl, required this.oidcAuthority, required this.oidcClientId});
+  const ServerConfig({
+    required this.apiUrl,
+    required this.oidcAuthority,
+    required this.oidcClientId,
+  });
 
   /// Defaults, by precedence: desktop environment variable (`TLOM_API_URL`, `TLOM_OIDC_AUTHORITY`,
   /// `TLOM_OIDC_CLIENT_ID`), then the `--dart-define` of the same name, then the local development server.
   factory ServerConfig.defaults() => ServerConfig(
-    apiUrl: _setting('TLOM_API_URL', BuildConfig.apiUrl, 'http://$_devHost:8080/api/v1'),
-    oidcAuthority: _setting('TLOM_OIDC_AUTHORITY', BuildConfig.oidcAuthority, 'http://$_devHost:8180/realms/tlom'),
+    apiUrl: _setting(
+      'TLOM_API_URL',
+      BuildConfig.apiUrl,
+      'http://$_devHost:8080/api/v1',
+    ),
+    oidcAuthority: _setting(
+      'TLOM_OIDC_AUTHORITY',
+      BuildConfig.oidcAuthority,
+      'http://$_devHost:8180/realms/tlom',
+    ),
     oidcClientId: _setting('TLOM_OIDC_CLIENT_ID', '', BuildConfig.oidcClientId),
   ).normalized();
 
   static String _setting(String name, String buildValue, String fallback) {
-    final fromEnvironment = isDesktopPlatform || (!kIsWeb && Platform.isMacOS) ? Platform.environment[name]?.trim() : null;
-    if (fromEnvironment != null && fromEnvironment.isNotEmpty) return fromEnvironment;
+    final fromEnvironment = isDesktopPlatform || (!kIsWeb && Platform.isMacOS)
+        ? Platform.environment[name]?.trim()
+        : null;
+    if (fromEnvironment != null && fromEnvironment.isNotEmpty)
+      return fromEnvironment;
     return buildValue.isNotEmpty ? buildValue : fallback;
   }
 
@@ -58,17 +81,26 @@ class ServerConfig {
   static const _authorityKey = 'tlom.server.oidcAuthority';
   static const _clientKey = 'tlom.server.oidcClientId';
 
-  static String _clean(String value) => value.trim().replaceFirst(RegExp(r'/+$'), '');
+  static String _clean(String value) =>
+      value.trim().replaceFirst(RegExp(r'/+$'), '');
 
   static bool _isHttpUrl(String value) {
     final uri = Uri.tryParse(value);
-    return uri != null && (uri.scheme == 'http' || uri.scheme == 'https') && uri.host.isNotEmpty;
+    return uri != null &&
+        (uri.scheme == 'http' || uri.scheme == 'https') &&
+        uri.host.isNotEmpty;
   }
 
-  bool get valid => _isHttpUrl(apiUrl) && _isHttpUrl(oidcAuthority) && oidcClientId.isNotEmpty;
+  bool get valid =>
+      _isHttpUrl(apiUrl) &&
+      _isHttpUrl(oidcAuthority) &&
+      oidcClientId.isNotEmpty;
 
-  ServerConfig normalized() =>
-      ServerConfig(apiUrl: _clean(apiUrl), oidcAuthority: _clean(oidcAuthority), oidcClientId: oidcClientId.trim());
+  ServerConfig normalized() => ServerConfig(
+    apiUrl: _clean(apiUrl),
+    oidcAuthority: _clean(oidcAuthority),
+    oidcClientId: oidcClientId.trim(),
+  );
 
   static Future<ServerConfig> load() async {
     final defaults = ServerConfig.defaults();

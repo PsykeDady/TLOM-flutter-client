@@ -16,12 +16,15 @@ typedef Translate = String Function(String key, [Map<String, Object?> values]);
 /// Native-only strings (server settings and the system-browser sign-in), kept out of the JSON catalogs.
 const nativeMessages = <String, Map<String, String>>{
   'en': {
-    'login.waiting': 'Complete the sign-in in your browser, then come back here.',
+    'login.waiting':
+        'Complete the sign-in in your browser, then come back here.',
     'login.cancel': 'Cancel sign-in',
     'login.portBusy': 'The local sign-in port is busy. Close other TLOM windows and try again.',
-    'packages.configurationInvalid': 'Choose a whole number within the allowed range.',
+    'packages.configurationInvalid':
+        'Choose a whole number within the allowed range.',
     'server.title': 'Server',
-    'server.hint': 'Where this app finds your TLOM server and its sign-in service.',
+    'server.hint':
+        'Where this app finds your TLOM server and its sign-in service.',
     'server.apiUrl': 'API address',
     'server.authority': 'Sign-in service (OIDC issuer)',
     'server.clientId': 'Client ID',
@@ -35,9 +38,11 @@ const nativeMessages = <String, Map<String, String>>{
     'login.waiting': 'Completa l\'accesso nel browser, poi torna qui.',
     'login.cancel': 'Annulla accesso',
     'login.portBusy': 'La porta locale per l\'accesso è occupata. Chiudi le altre finestre di TLOM e riprova.',
-    'packages.configurationInvalid': 'Scegli un numero intero nell\'intervallo consentito.',
+    'packages.configurationInvalid':
+        'Scegli un numero intero nell\'intervallo consentito.',
     'server.title': 'Server',
-    'server.hint': 'Dove questa app trova il tuo server TLOM e il servizio di accesso.',
+    'server.hint':
+        'Dove questa app trova il tuo server TLOM e il servizio di accesso.',
     'server.apiUrl': 'Indirizzo API',
     'server.authority': 'Servizio di accesso (issuer OIDC)',
     'server.clientId': 'Client ID',
@@ -55,9 +60,12 @@ final Map<String, Map<String, String>> messages = {};
 Future<void> loadMessages([AssetBundle? bundle]) async {
   final source = bundle ?? rootBundle;
   for (final locale in supportedLocales) {
-    final decoded = jsonDecode(await source.loadString('assets/i18n/$locale.json')) as Map<String, dynamic>;
+    final decoded = jsonDecode(
+      await source.loadString('assets/i18n/$locale.json'),
+    ) as Map<String, dynamic>;
     messages[locale] = {
-      for (final MapEntry(:key, :value) in decoded.entries) key: value.toString(),
+      for (final MapEntry(:key, :value) in decoded.entries)
+        key: value.toString(),
       ...?nativeMessages[locale],
     };
   }
@@ -85,18 +93,33 @@ final _placeholder = RegExp(r'\{(\w+)\}');
 /// Replaces `{name}` placeholders; unknown or null values keep the placeholder visible.
 String interpolate(String? template, [Map<String, Object?> values = const {}]) {
   if (template == null) return '';
-  return template.replaceAllMapped(_placeholder, (match) => values[match[1]]?.toString() ?? match[0]!);
+  return template.replaceAllMapped(
+    _placeholder,
+    (match) => values[match[1]]?.toString() ?? match[0]!,
+  );
 }
 
 /// Translation with fallback to the default locale and finally to the key itself.
-String translate(String? locale, String key, [Map<String, Object?> values = const {}]) {
-  final catalog = messages[normalizeLocale(locale) ?? defaultLocale] ?? messages[defaultLocale];
-  return interpolate(catalog?[key] ?? messages[defaultLocale]?[key] ?? key, values);
+String translate(
+  String? locale,
+  String key, [
+  Map<String, Object?> values = const {},
+]) {
+  final catalog =
+      messages[normalizeLocale(locale) ?? defaultLocale] ??
+      messages[defaultLocale];
+  return interpolate(
+    catalog?[key] ?? messages[defaultLocale]?[key] ?? key,
+    values,
+  );
 }
 
 /// `auto` unless [stored] is a supported locale.
 String readLocalePreference(String? stored) =>
-    stored == null || stored.isEmpty || stored == 'auto' ? 'auto' : normalizeLocale(stored) ?? 'auto';
+    stored == null || stored.isEmpty || stored == 'auto'
+    ? 'auto'
+    : normalizeLocale(stored) ?? 'auto';
 
 String resolveLocale(String preference, Iterable<String> deviceLanguages) =>
-    (preference == 'auto' ? null : normalizeLocale(preference)) ?? detectLocale(deviceLanguages);
+    (preference == 'auto' ? null : normalizeLocale(preference)) ??
+    detectLocale(deviceLanguages);

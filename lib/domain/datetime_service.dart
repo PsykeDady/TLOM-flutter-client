@@ -32,5 +32,10 @@ String? formatDateOnly(Object? value, [String locale = 'en']) {
 DateTime nextQuarterHour([DateTime? from]) {
   final date = from ?? DateTime.now();
   final minutes = ((date.minute + 1) / 15).ceil() * 15;
-  return DateTime(date.year, date.month, date.day, date.hour).add(Duration(minutes: minutes));
+  return DateTime(
+    date.year,
+    date.month,
+    date.day,
+    date.hour,
+  ).add(Duration(minutes: minutes));
 }

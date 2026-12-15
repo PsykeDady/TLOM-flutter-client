@@ -7,7 +7,8 @@ import '../i18n/messages.dart';
 /// Locale preference + merged labels:
 /// device detection, persisted preference (`tlom.locale`, `auto` option) and server labels over the local catalog.
 class LocalizationController extends ChangeNotifier {
-  LocalizationController({this.deviceLanguages, String preference = 'auto'}) : _preference = readLocalePreference(preference);
+  LocalizationController({this.deviceLanguages, String preference = 'auto'})
+    : _preference = readLocalePreference(preference);
 
   static const storageKey = 'tlom.locale';
 
@@ -20,7 +21,9 @@ class LocalizationController extends ChangeNotifier {
 
   static Future<String> loadPreference() async {
     try {
-      return readLocalePreference((await SharedPreferences.getInstance()).getString(storageKey));
+      return readLocalePreference(
+        (await SharedPreferences.getInstance()).getString(storageKey),
+      );
     } catch (_) {
       return 'auto';
     }
@@ -31,7 +34,10 @@ class LocalizationController extends ChangeNotifier {
 
   String get locale => resolveLocale(
     _preference,
-    deviceLanguages ?? WidgetsBinding.instance.platformDispatcher.locales.map((locale) => locale.toLanguageTag()),
+    deviceLanguages ??
+        WidgetsBinding.instance.platformDispatcher.locales.map(
+          (locale) => locale.toLanguageTag(),
+        ),
   );
 
   /// `t(key, values)`: server label, else local catalog, else the key itself.
@@ -39,7 +45,11 @@ class LocalizationController extends ChangeNotifier {
       interpolate(_serverLabels[key] ?? translate(locale, key), values);
 
   /// A key that may not exist: returns [fallback] instead of echoing the key.
-  String tOr(String key, String fallback, [Map<String, Object?> values = const {}]) {
+  String tOr(
+    String key,
+    String fallback, [
+    Map<String, Object?> values = const {},
+  ]) {
     final text = t(key, values);
     return text == key ? fallback : text;
   }
@@ -57,7 +67,9 @@ class LocalizationController extends ChangeNotifier {
     _preference = normalized;
     notifyListeners();
     _loadServerLabels();
-    SharedPreferences.getInstance().then((prefs) => prefs.setString(storageKey, normalized)).catchError((_) => false);
+    SharedPreferences.getInstance()
+        .then((prefs) => prefs.setString(storageKey, normalized))
+        .catchError((_) => false);
   }
 
   /// The device language changed while the preference is `auto`.
@@ -79,7 +91,10 @@ class LocalizationController extends ChangeNotifier {
       final resource = await api.localization(locale);
       final labels = resource['labels'];
       if (request != _request || labels is! Map) return;
-      _serverLabels = {for (final MapEntry(:key, :value) in labels.entries) key.toString(): value.toString()};
+      _serverLabels = {
+        for (final MapEntry(:key, :value) in labels.entries)
+          key.toString(): value.toString(),
+      };
       notifyListeners();
     } catch (_) {
       // Offline or signed-out server: the bundled catalog is complete on its own.

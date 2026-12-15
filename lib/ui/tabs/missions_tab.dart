@@ -27,8 +27,15 @@ class MissionsTab extends StatelessWidget {
           children: [
             for (final mission in missions)
               () {
-                final progress = getMissionProgress(mission, goals.goals, goals.occurrences);
-                final supporting = getMissionSupportingGoals(mission, goals.goals);
+                final progress = getMissionProgress(
+                  mission,
+                  goals.goals,
+                  goals.occurrences,
+                );
+                final supporting = getMissionSupportingGoals(
+                  mission,
+                  goals.goals,
+                );
                 return GameCard(
                   key: ValueKey(mission.id),
                   child: Column(
@@ -38,20 +45,39 @@ class MissionsTab extends StatelessWidget {
                       SplitLine(
                         start: CardTitle(mission.name),
                         end: StatusBadge(
-                          progress.completed ? t('missions.completed') : t('missions.inProgress'),
-                          tone: progress.completed ? BadgeTone.completed : BadgeTone.pending,
+                          progress.completed
+                              ? t('missions.completed')
+                              : t('missions.inProgress'),
+                          tone: progress.completed
+                              ? BadgeTone.completed
+                              : BadgeTone.pending,
                         ),
                       ),
-                      if (mission.description.isNotEmpty) Text(mission.description, style: TlomText.muted),
+                      if (mission.description.isNotEmpty)
+                        Text(mission.description, style: TlomText.muted),
                       Eyebrow(
-                        mission.progressStrategy == MissionProgressStrategy.activityCompletion
+                        mission.progressStrategy ==
+                                MissionProgressStrategy.activityCompletion
                             ? t('missions.strategy.activity')
                             : t('missions.strategy.manual'),
                       ),
-                      ProgressDisplay(progress: progress, label: '${mission.name} progress'),
-                      RewardBadges(rewards: getMissionRewardBadges(mission, goals.goals), currencies: goals.currencies),
+                      ProgressDisplay(
+                        progress: progress,
+                        label: '${mission.name} progress',
+                      ),
+                      RewardBadges(
+                        rewards: getMissionRewardBadges(mission, goals.goals),
+                        currencies: goals.currencies,
+                      ),
                       if (supporting.isNotEmpty)
-                        Text(t('missions.supporting', {'goals': supporting.map((goal) => goal.name).join(', ')}), style: TlomText.muted),
+                        Text(
+                          t('missions.supporting', {
+                            'goals': supporting
+                                .map((goal) => goal.name)
+                                .join(', '),
+                          }),
+                          style: TlomText.muted,
+                        ),
                     ],
                   ),
                 );

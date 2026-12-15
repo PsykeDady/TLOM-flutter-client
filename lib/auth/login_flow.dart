@@ -10,7 +10,8 @@ import 'oidc_client.dart';
 /// One interactive sign-in. [cancel] abandons it (the pending [run] then throws [LoginCancelledException]).
 abstract class LoginFlow {
   /// Linux/Windows: system browser + loopback redirect (RFC 8252). Android/iOS/macOS: AppAuth.
-  factory LoginFlow(OidcClient oidc) => isDesktopPlatform ? LoopbackLoginFlow(oidc) : AppAuthLoginFlow(oidc);
+  factory LoginFlow(OidcClient oidc) =>
+      isDesktopPlatform ? LoopbackLoginFlow(oidc) : AppAuthLoginFlow(oidc);
 
   Future<TokenSet> run();
   void cancel();
@@ -72,7 +73,11 @@ class LoopbackLoginFlow implements LoginFlow {
       final redirectUri = 'http://127.0.0.1:${server.port}/callback';
       final state = randomUrlSafe(16);
       final codeVerifier = randomUrlSafe(48);
-      final url = await oidc.authorizationUrl(redirectUri: redirectUri, state: state, codeVerifier: codeVerifier);
+      final url = await oidc.authorizationUrl(
+        redirectUri: redirectUri,
+        state: state,
+        codeVerifier: codeVerifier,
+      );
       // Listen before the browser opens, so even an instant redirect is served.
       final callback = _waitForCode(server, state);
       try {
@@ -81,8 +86,15 @@ class LoopbackLoginFlow implements LoginFlow {
         callback.ignore();
         rethrow;
       }
-      final code = await callback.timeout(timeout, onTimeout: () => throw const LoginCancelledException());
-      return await oidc.exchangeCode(code: code, redirectUri: redirectUri, codeVerifier: codeVerifier);
+      final code = await callback.timeout(
+        timeout,
+        onTimeout: () => throw const LoginCancelledException(),
+      );
+      return await oidc.exchangeCode(
+        code: code,
+        redirectUri: redirectUri,
+        codeVerifier: codeVerifier,
+      );
     } finally {
       _server = null;
       await server.close(force: true);
@@ -98,17 +110,32 @@ class LoopbackLoginFlow implements LoginFlow {
       }
       final code = query['code'];
       if (code == null || code.isEmpty) {
-        await _respond(request, HttpStatus.badRequest, 'Sign-in failed. Return to TLOM and try again.<br>Accesso non riuscito. Torna a TLOM e riprova.');
+        await _respond(
+          request,
+          HttpStatus.badRequest,
+          'Sign-in failed. Return to TLOM and try again.<br>Accesso non riuscito. Torna a TLOM e riprova.',
+        );
         throw OidcException(query['error'] ?? 'missing authorization code');
       }
-      await _respond(request, HttpStatus.ok, 'Signed in. You can close this page and return to TLOM.<br>Accesso completato. Puoi chiudere questa pagina e tornare a TLOM.');
+      await _respond(
+        request,
+        HttpStatus.ok,
+        'Signed in. You can close this page and return to TLOM.<br>'
+        'Accesso completato. Puoi chiudere questa pagina e tornare a TLOM.',
+      );
       return code;
     }
     // The listener was closed before a callback arrived.
-    throw _cancelled ? const LoginCancelledException() : const OidcException('sign-in listener closed');
+    throw _cancelled
+        ? const LoginCancelledException()
+        : const OidcException('sign-in listener closed');
   }
 
-  static Future<void> _respond(HttpRequest request, int status, String message) async {
+  static Future<void> _respond(
+    HttpRequest request,
+    int status,
+    String message,
+  ) async {
     request.response
       ..statusCode = status
       ..headers.contentType = ContentType.html
@@ -120,7 +147,10 @@ class LoopbackLoginFlow implements LoginFlow {
 
 /// Android / iOS / macOS: AppAuth drives the system browser tab and the private-scheme redirect.
 class AppAuthLoginFlow implements LoginFlow {
-  AppAuthLoginFlow(this.oidc, {this.redirectUri = BuildConfig.mobileRedirectUri});
+  AppAuthLoginFlow(
+    this.oidc, {
+    this.redirectUri = BuildConfig.mobileRedirectUri,
+  });
 
   final OidcClient oidc;
   final String redirectUri;
@@ -144,7 +174,8 @@ class AppAuthLoginFlow implements LoginFlow {
         ),
       );
       final accessToken = response.accessToken;
-      if (accessToken == null || accessToken.isEmpty) throw const OidcException('missing access_token');
+      if (accessToken == null || accessToken.isEmpty)
+        throw const OidcException('missing access_token');
       return TokenSet(
         accessToken: accessToken,
         refreshToken: response.refreshToken,

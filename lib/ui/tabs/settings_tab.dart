@@ -10,7 +10,11 @@ import '../avatar.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
-const _localeLabels = {'auto': 'settings.languageAuto', 'it': 'settings.languageIt', 'en': 'settings.languageEn'};
+const _localeLabels = {
+  'auto': 'settings.languageAuto',
+  'it': 'settings.languageIt',
+  'en': 'settings.languageEn',
+};
 
 /// Player settings: profile/avatar, language, appearance, sign out and the destructive resets.
 class SettingsTab extends StatefulWidget {
@@ -45,7 +49,10 @@ class _SettingsTabState extends State<SettingsTab> {
     } catch (error) {
       if (!mounted) return;
       final code = errorCode(error);
-      final text = [t('settings.error.$code'), t('api.error.$code')].where((text) => !text.endsWith('.error.$code')).firstOrNull;
+      final text = [
+        t('settings.error.$code'),
+        t('api.error.$code'),
+      ].where((text) => !text.endsWith('.error.$code')).firstOrNull;
       setState(() {
         _busy = false;
         _feedback = (warning: true, text: text ?? code);
@@ -61,21 +68,36 @@ class _SettingsTabState extends State<SettingsTab> {
     final session = context.read<SessionController>();
     final name = player.profile?.displayName ?? 'Player';
 
-    Widget dangerZone({required String title, required String badge, required BadgeTone tone, required String hint, required String action, required bool database}) =>
-        GameCard(
-          danger: true,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: Space.s2,
+    Widget dangerZone({
+      required String title,
+      required String badge,
+      required BadgeTone tone,
+      required String hint,
+      required String action,
+      required bool database,
+    }) => GameCard(
+      danger: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Space.s2,
+        children: [
+          SplitLine(
+            start: CardTitle(title),
+            end: StatusBadge(badge, tone: tone),
+          ),
+          Text(hint, style: TlomText.muted),
+          TaskActions(
             children: [
-              SplitLine(start: CardTitle(title), end: StatusBadge(badge, tone: tone)),
-              Text(hint, style: TlomText.muted),
-              TaskActions(
-                children: [GameButton.danger(label: action, compact: true, onPressed: _busy ? null : () => _reset(database: database))],
+              GameButton.danger(
+                label: action,
+                compact: true,
+                onPressed: _busy ? null : () => _reset(database: database),
               ),
             ],
           ),
-        );
+        ],
+      ),
+    );
 
     return GamePage(
       eyebrow: t('settings.eyebrow'),
@@ -88,12 +110,20 @@ class _SettingsTabState extends State<SettingsTab> {
               child: Row(
                 spacing: Space.s4,
                 children: [
-                  PlayerAvatar(avatar: player.profile?.avatar, assets: player.avatarAssets, label: '$name avatar', variant: AvatarVariant.profile),
+                  PlayerAvatar(
+                    avatar: player.profile?.avatar,
+                    assets: player.avatarAssets,
+                    label: '$name avatar',
+                    variant: AvatarVariant.profile,
+                  ),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: Space.s2,
-                      children: [CardTitle(name), Text(t('settings.profileHint'), style: TlomText.muted)],
+                      children: [
+                        CardTitle(name),
+                        Text(t('settings.profileHint'), style: TlomText.muted),
+                      ],
                     ),
                   ),
                 ],
@@ -124,7 +154,10 @@ class _SettingsTabState extends State<SettingsTab> {
                 spacing: Space.s3,
                 children: [
                   CardTitle(t('settings.appearance')),
-                  GameButton.secondary(label: t('settings.avatarEdit'), onPressed: () => showAvatarEditor(context)),
+                  GameButton.secondary(
+                    label: t('settings.avatarEdit'),
+                    onPressed: () => showAvatarEditor(context),
+                  ),
                 ],
               ),
             ),
@@ -134,7 +167,10 @@ class _SettingsTabState extends State<SettingsTab> {
                 spacing: Space.s3,
                 children: [
                   CardTitle(t('settings.account')),
-                  GameButton.secondary(label: t('settings.signOut'), onPressed: session.logout),
+                  GameButton.secondary(
+                    label: t('settings.signOut'),
+                    onPressed: session.logout,
+                  ),
                 ],
               ),
             ),

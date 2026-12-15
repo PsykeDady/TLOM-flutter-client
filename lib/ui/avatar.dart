@@ -31,8 +31,12 @@ class _GripClipper extends CustomClipper<Rect> {
   const _GripClipper();
 
   @override
-  Rect getClip(Size size) =>
-      Rect.fromLTRB(size.width * 0.1875, size.height * 0.725, size.width * 0.25, size.height * 0.775);
+  Rect getClip(Size size) => Rect.fromLTRB(
+    size.width * 0.1875,
+    size.height * 0.725,
+    size.width * 0.25,
+    size.height * 0.775,
+  );
 
   @override
   bool shouldReclip(_GripClipper oldClipper) => false;
@@ -46,9 +50,12 @@ class AvatarLayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final filter = tint == null ? null : ColorFilter.mode(tint!, BlendMode.srcIn);
+    final filter = tint == null
+        ? null
+        : ColorFilter.mode(tint!, BlendMode.srcIn);
     final svg = asset.svg;
-    if (svg != null && svg.isNotEmpty) return SvgPicture.string(svg, fit: BoxFit.contain, colorFilter: filter);
+    if (svg != null && svg.isNotEmpty)
+      return SvgPicture.string(svg, fit: BoxFit.contain, colorFilter: filter);
     final url = asset.url;
     if (url == null) return const SizedBox.shrink();
     return SvgPicture.network(
@@ -63,7 +70,13 @@ class AvatarLayer extends StatelessWidget {
 
 /// Layered pixel-art avatar.
 class PlayerAvatar extends StatelessWidget {
-  const PlayerAvatar({super.key, required this.avatar, required this.assets, required this.label, this.variant = AvatarVariant.compact});
+  const PlayerAvatar({
+    super.key,
+    required this.avatar,
+    required this.assets,
+    required this.label,
+    this.variant = AvatarVariant.compact,
+  });
 
   final AvatarSelection? avatar;
   final List<AvatarAsset> assets;
@@ -73,12 +86,26 @@ class PlayerAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final layers = getAvatarLayers(avatar, assets);
-    final hairColor = _parseColor(layers.where((layer) => layer.slot == AvatarSlot.hairColor).firstOrNull?.color);
-    final skin = layers.where((layer) => layer.slot == AvatarSlot.skin).firstOrNull;
-    final holdsStaff = layers.any((layer) => layer.slot == AvatarSlot.weapon && layer.id == 'weapon-staff');
+    final hairColor = _parseColor(
+      layers
+          .where((layer) => layer.slot == AvatarSlot.hairColor)
+          .firstOrNull
+          ?.color,
+    );
+    final skin = layers
+        .where((layer) => layer.slot == AvatarSlot.skin)
+        .firstOrNull;
+    final holdsStaff = layers.any(
+      (layer) => layer.slot == AvatarSlot.weapon && layer.id == 'weapon-staff',
+    );
 
     final content = layers.isEmpty
-        ? FittedBox(child: Padding(padding: const EdgeInsets.all(6), child: Text('?', style: TlomText.muted.copyWith(fontSize: 32))))
+        ? FittedBox(
+            child: Padding(
+              padding: const EdgeInsets.all(6),
+              child: Text('?', style: TlomText.muted.copyWith(fontSize: 32)),
+            ),
+          )
         : Stack(
             fit: StackFit.expand,
             children: [
@@ -87,9 +114,17 @@ class PlayerAvatar extends StatelessWidget {
                   AvatarLayer(
                     layer,
                     key: ValueKey(layer.id),
-                    tint: layer.slot == AvatarSlot.hairStyle || layer.slot == AvatarSlot.faceHair ? hairColor : null,
+                    tint:
+                        layer.slot == AvatarSlot.hairStyle ||
+                            layer.slot == AvatarSlot.faceHair
+                        ? hairColor
+                        : null,
                   ),
-              if (skin != null && holdsStaff) ClipRect(clipper: const _GripClipper(), child: AvatarLayer(skin)),
+              if (skin != null && holdsStaff)
+                ClipRect(
+                  clipper: const _GripClipper(),
+                  child: AvatarLayer(skin),
+                ),
             ],
           );
 
@@ -107,7 +142,10 @@ class PlayerAvatar extends StatelessWidget {
                 border: Border.all(color: TlomColors.primary, width: 2),
                 borderRadius: const BorderRadius.all(Radii.sm),
               ),
-              decoration: const BoxDecoration(color: TlomColors.surfaceElevated, borderRadius: BorderRadius.all(Radii.sm)),
+              decoration: const BoxDecoration(
+                color: TlomColors.surfaceElevated,
+                borderRadius: BorderRadius.all(Radii.sm),
+              ),
               child: content,
             ),
           ),
@@ -168,9 +206,12 @@ class _AvatarEditorDialogState extends State<AvatarEditorDialog> {
     final ready = player.avatarReady;
     final avatar = player.profile?.avatar;
     final lowerCovered = coversLowerOutfit(avatar);
-    final needsReset = ready && !isAvatarSelectionConforming(avatar, player.avatarAssets);
+    final needsReset =
+        ready && !isAvatarSelectionConforming(avatar, player.avatarAssets);
     final size = MediaQuery.sizeOf(context);
-    final sideBySide = (size.width >= 640 && size.height >= 400) || (size.width > size.height && size.height < 400);
+    final sideBySide =
+        (size.width >= 640 && size.height >= 400) ||
+        (size.width > size.height && size.height < 400);
 
     final preview = Container(
       color: TlomColors.background,
@@ -178,7 +219,12 @@ class _AvatarEditorDialogState extends State<AvatarEditorDialog> {
       alignment: Alignment.center,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: sideBySide ? 192 : 104),
-        child: PlayerAvatar(avatar: avatar, assets: player.avatarAssets, label: t('settings.avatarPreview'), variant: AvatarVariant.editor),
+        child: PlayerAvatar(
+          avatar: avatar,
+          assets: player.avatarAssets,
+          label: t('settings.avatarPreview'),
+          variant: AvatarVariant.editor,
+        ),
       ),
     );
 
@@ -189,7 +235,10 @@ class _AvatarEditorDialogState extends State<AvatarEditorDialog> {
         spacing: Space.s3,
         children: [
           Text(t('settings.avatarLoadError')),
-          GameButton.secondary(label: t('settings.avatarRetry'), onPressed: player.reloadAvatarEditor),
+          GameButton.secondary(
+            label: t('settings.avatarRetry'),
+            onPressed: player.reloadAvatarEditor,
+          ),
         ],
       );
     } else if (!ready) {
@@ -205,45 +254,76 @@ class _AvatarEditorDialogState extends State<AvatarEditorDialog> {
             spacing: Space.s2,
             runSpacing: Space.s2,
             children: [
-              GameButton.secondary(label: t('common.cancel'), onPressed: _busy ? null : () => setState(() => _confirmReset = false)),
+              GameButton.secondary(
+                label: t('common.cancel'),
+                onPressed: _busy
+                    ? null
+                    : () => setState(() => _confirmReset = false),
+              ),
               GameButton.danger(
                 label: t('settings.avatarResetAction'),
-                onPressed: _busy ? null : () => _save(player.resetAvatar, 'settings.avatarResetError'),
+                onPressed: _busy
+                    ? null
+                    : () => _save(
+                        player.resetAvatar,
+                        'settings.avatarResetError',
+                      ),
               ),
             ],
           ),
         ],
       );
     } else {
-      final slots = player.avatarSlots!.where((slot) => slot.id != AvatarSlot.body).toList();
+      final slots = player.avatarSlots!
+          .where((slot) => slot.id != AvatarSlot.body)
+          .toList();
       controls = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (needsReset) Notice(warning: true, child: Text(t('settings.avatarResetHint'))),
+          if (needsReset)
+            Notice(warning: true, child: Text(t('settings.avatarResetHint'))),
           for (final (index, slot) in slots.indexed)
             Container(
               padding: const EdgeInsets.symmetric(vertical: Space.s3),
               decoration: BoxDecoration(
-                border: index == slots.length - 1 ? null : const Border(bottom: BorderSide(color: TlomColors.border)),
+                border: index == slots.length - 1
+                    ? null
+                    : const Border(
+                        bottom: BorderSide(color: TlomColors.border),
+                      ),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: Space.s2,
                 children: [
                   CardTitle(t(slot.label), small: true),
-                  if (slot.id == AvatarSlot.lower && lowerCovered) Text(t('settings.avatarLowerCovered'), style: TlomText.muted),
+                  if (slot.id == AvatarSlot.lower && lowerCovered)
+                    Text(
+                      t('settings.avatarLowerCovered'),
+                      style: TlomText.muted,
+                    ),
                   Wrap(
                     spacing: Space.s2,
                     runSpacing: Space.s2,
                     children: [
-                      for (final asset in player.avatarAssets.where((asset) => asset.slot == slot.id))
+                      for (final asset in player.avatarAssets.where(
+                        (asset) => asset.slot == slot.id,
+                      ))
                         _AvatarChoice(
                           asset: asset,
                           label: t(asset.label),
                           selected: avatar?[slot.id] == asset.id,
-                          onTap: _busy || (slot.id == AvatarSlot.lower && lowerCovered)
+                          onTap:
+                              _busy ||
+                                  (slot.id == AvatarSlot.lower && lowerCovered)
                               ? null
-                              : () => _save(() => player.selectAvatarAsset(slot.id, asset.id), 'settings.avatarSaveError'),
+                              : () => _save(
+                                  () => player.selectAvatarAsset(
+                                    slot.id,
+                                    asset.id,
+                                  ),
+                                  'settings.avatarSaveError',
+                                ),
                         ),
                     ],
                   ),
@@ -257,7 +337,10 @@ class _AvatarEditorDialogState extends State<AvatarEditorDialog> {
     final scrollingControls = Scrollbar(
       child: SingleChildScrollView(
         primary: true,
-        padding: const EdgeInsets.symmetric(horizontal: Space.s4, vertical: Space.s3),
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.s4,
+          vertical: Space.s3,
+        ),
         child: controls,
       ),
     );
@@ -271,46 +354,79 @@ class _AvatarEditorDialogState extends State<AvatarEditorDialog> {
         backgroundColor: TlomColors.surface,
         insetPadding: const EdgeInsets.all(Space.s3),
         clipBehavior: Clip.antiAlias,
-        shape: const RoundedRectangleBorder(side: BorderSide(color: TlomColors.border), borderRadius: BorderRadius.all(Radii.lg)),
+        shape: const RoundedRectangleBorder(
+          side: BorderSide(color: TlomColors.border),
+          borderRadius: BorderRadius.all(Radii.lg),
+        ),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 896, maxHeight: 736),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: Space.s4, vertical: Space.s3),
-                decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: TlomColors.border))),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Space.s4,
+                  vertical: Space.s3,
+                ),
+                decoration: const BoxDecoration(
+                  border: Border(bottom: BorderSide(color: TlomColors.border)),
+                ),
                 child: Row(
                   spacing: Space.s3,
                   children: [
                     Expanded(
                       child: Semantics(
                         header: true,
-                        child: Text(t('settings.avatarEdit'), style: const TextStyle(fontSize: 21.6, fontWeight: FontWeight.w700)),
+                        child: Text(
+                          t('settings.avatarEdit'),
+                          style: const TextStyle(
+                            fontSize: 21.6,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       ),
                     ),
-                    IconSquareButton(icon: Icons.close, tooltip: t('common.close'), onPressed: _busy ? null : _close),
+                    IconSquareButton(
+                      icon: Icons.close,
+                      tooltip: t('common.close'),
+                      onPressed: _busy ? null : _close,
+                    ),
                   ],
                 ),
               ),
               if (_busy) _EditorStatus(t('settings.avatarSaving')),
-              if (_errorKey != null) _EditorStatus(t(_errorKey!), warning: true),
+              if (_errorKey != null)
+                _EditorStatus(t(_errorKey!), warning: true),
               Expanded(
                 child: sideBySide
                     ? Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Expanded(flex: 3, child: preview),
-                          const VerticalDivider(width: 1, color: TlomColors.border),
+                          const VerticalDivider(
+                            width: 1,
+                            color: TlomColors.border,
+                          ),
                           Expanded(flex: 7, child: scrollingControls),
                         ],
                       )
-                    : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [preview, Expanded(child: scrollingControls)]),
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          preview,
+                          Expanded(child: scrollingControls),
+                        ],
+                      ),
               ),
               if (ready)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: Space.s4, vertical: Space.s3),
-                  decoration: const BoxDecoration(border: Border(top: BorderSide(color: TlomColors.border))),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: Space.s4,
+                    vertical: Space.s3,
+                  ),
+                  decoration: const BoxDecoration(
+                    border: Border(top: BorderSide(color: TlomColors.border)),
+                  ),
                   alignment: AlignmentDirectional.centerEnd,
                   child: GameButton.secondary(
                     label: t('settings.avatarResetAction'),
@@ -339,7 +455,10 @@ class _EditorStatus extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     liveRegion: true,
     child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: Space.s4, vertical: Space.s2),
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.s4,
+        vertical: Space.s2,
+      ),
       decoration: BoxDecoration(
         color: warning ? TlomColors.noticeWarning : null,
         border: const Border(bottom: BorderSide(color: TlomColors.border)),
@@ -350,7 +469,12 @@ class _EditorStatus extends StatelessWidget {
 }
 
 class _AvatarChoice extends StatelessWidget {
-  const _AvatarChoice({required this.asset, required this.label, required this.selected, required this.onTap});
+  const _AvatarChoice({
+    required this.asset,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
   final AvatarAsset asset;
   final String label;
   final bool selected;
@@ -366,7 +490,10 @@ class _AvatarChoice extends StatelessWidget {
         color: TlomColors.background,
         shape: RoundedRectangleBorder(
           borderRadius: const BorderRadius.all(Radii.sm),
-          side: BorderSide(color: selected ? TlomColors.cyan : TlomColors.border, width: selected ? 2 : 1),
+          side: BorderSide(
+            color: selected ? TlomColors.cyan : TlomColors.border,
+            width: selected ? 2 : 1,
+          ),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -379,7 +506,11 @@ class _AvatarChoice extends StatelessWidget {
                 spacing: Space.s1,
                 children: [
                   SizedBox(width: 32, height: 40, child: AvatarLayer(asset)),
-                  Text(label, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13.6, height: 1.2)),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 13.6, height: 1.2),
+                  ),
                 ],
               ),
             ),

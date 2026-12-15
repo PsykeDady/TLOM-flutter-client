@@ -25,7 +25,10 @@ PlayerProfile playerProfileFromJson(Json player) {
     id: (player['id'] ?? '').toString(),
     displayName: (player['displayName'] ?? '').toString(),
     avatar: avatar is Map
-        ? {for (final MapEntry(key: field, value: slot) in _wireSlots.entries) slot: avatar[field] as String?}
+        ? {
+            for (final MapEntry(key: field, value: slot) in _wireSlots.entries)
+              slot: avatar[field] as String?,
+          }
         : {...defaultAvatarSelection},
   );
 }
@@ -44,7 +47,8 @@ class PlayerController extends ChangeNotifier {
   List<AvatarAsset> avatarAssets = const [];
   bool avatarLoadFailed = false;
 
-  bool get avatarReady => profile != null && avatarSlots != null && !avatarLoadFailed;
+  bool get avatarReady =>
+      profile != null && avatarSlots != null && !avatarLoadFailed;
 
   void _notify() {
     if (!_disposed) notifyListeners();
@@ -59,35 +63,51 @@ class PlayerController extends ChangeNotifier {
       _notify();
     }
 
-    _api.me().then((player) {
-      if (stale()) return;
-      profile = playerProfileFromJson(player);
-      _notify();
-    }).catchError(fail);
+    _api
+        .me()
+        .then((player) {
+          if (stale()) return;
+          profile = playerProfileFromJson(player);
+          _notify();
+        })
+        .catchError(fail);
 
-    _api.avatarCatalog().then((catalog) {
-      if (stale()) return;
-      final slots = (catalog['slots'] as List? ?? const []).whereType<Map>().toList();
-      if (slots.isEmpty) throw const ApiException('EMPTY_AVATAR_CATALOG');
-      avatarSlots = [
-        for (final slot in slots)
-          AvatarSlotDefinition(id: slot['id'].toString(), label: (slot['labelKey'] ?? slot['label'] ?? slot['id']).toString()),
-      ];
-      avatarAssets = [
-        for (final slot in slots)
-          for (final (index, asset) in (slot['assets'] as List? ?? const []).whereType<Map>().indexed)
-            AvatarAsset(
-              id: asset['id'].toString(),
-              slot: slot['id'].toString(),
-              svg: asset['svg'] as String?,
-              url: _api.avatarAssetUrl(asset['id'].toString()),
-              order: index,
-              color: asset['color'] as String?,
-              label: (asset['labelKey'] ?? asset['label'] ?? asset['id']).toString(),
-            ),
-      ];
-      _notify();
-    }).catchError(fail);
+    _api
+        .avatarCatalog()
+        .then((catalog) {
+          if (stale()) return;
+          final slots = (catalog['slots'] as List? ?? const [])
+              .whereType<Map>()
+              .toList();
+          if (slots.isEmpty) throw const ApiException('EMPTY_AVATAR_CATALOG');
+          avatarSlots = [
+            for (final slot in slots)
+              AvatarSlotDefinition(
+                id: slot['id'].toString(),
+                label: (slot['labelKey'] ?? slot['label'] ?? slot['id'])
+                    .toString(),
+              ),
+          ];
+          avatarAssets = [
+            for (final slot in slots)
+              for (final (index, asset)
+                  in (slot['assets'] as List? ?? const [])
+                      .whereType<Map>()
+                      .indexed)
+                AvatarAsset(
+                  id: asset['id'].toString(),
+                  slot: slot['id'].toString(),
+                  svg: asset['svg'] as String?,
+                  url: _api.avatarAssetUrl(asset['id'].toString()),
+                  order: index,
+                  color: asset['color'] as String?,
+                  label: (asset['labelKey'] ?? asset['label'] ?? asset['id'])
+                      .toString(),
+                ),
+          ];
+          _notify();
+        })
+        .catchError(fail);
   }
 
   void reloadAvatarEditor() {
@@ -99,7 +119,8 @@ class PlayerController extends ChangeNotifier {
 
   Future<void> _saveAvatar(AvatarSelection selected) async {
     final player = await _api.updateAvatar({
-      for (final MapEntry(key: field, value: slot) in _wireSlots.entries) field: selected[slot],
+      for (final MapEntry(key: field, value: slot) in _wireSlots.entries)
+        field: selected[slot],
     });
     profile = playerProfileFromJson(player);
     _notify();
@@ -108,13 +129,24 @@ class PlayerController extends ChangeNotifier {
   /// Saves one slot change. Saved parts missing from the current catalog fall back to the defaults.
   Future<void> selectAvatarAsset(String slot, String assetId) {
     final selection = <String, String?>{
-      for (final MapEntry(key: part, value: fallback) in defaultAvatarSelection.entries)
-        part: avatarAssets.any((asset) => asset.slot == part && asset.id == profile?.avatar[part])
+      for (final MapEntry(key: part, value: fallback)
+          in defaultAvatarSelection.entries)
+        part:
+            avatarAssets.any(
+              (asset) =>
+                  asset.slot == part && asset.id == profile?.avatar[part],
+            )
             ? profile!.avatar[part]
             : fallback,
     };
-    final next = updatePlayerAvatarSelection(selection, avatarAssets, slot, assetId);
-    next[AvatarSlot.hair] = next[AvatarSlot.hairStyle]; // HAIR is a legacy alias of HAIR_STYLE
+    final next = updatePlayerAvatarSelection(
+      selection,
+      avatarAssets,
+      slot,
+      assetId,
+    );
+    next[AvatarSlot.hair] =
+        next[AvatarSlot.hairStyle]; // HAIR is a legacy alias of HAIR_STYLE
     return _saveAvatar(next);
   }
 

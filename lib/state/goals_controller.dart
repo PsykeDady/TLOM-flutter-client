@@ -54,41 +54,77 @@ class GoalsController extends ChangeNotifier {
     ..._localOccurrences,
   ];
 
-  List<WalletBalance> get walletBalances =>
-      _serverWallet.isNotEmpty ? _serverWallet : getWalletBalances(_ledgerEntries, currencies);
+  List<WalletBalance> get walletBalances => _serverWallet.isNotEmpty
+      ? _serverWallet
+      : getWalletBalances(_ledgerEntries, currencies);
 
   void _notify() {
     if (!_disposed) notifyListeners();
   }
 
   void load() {
-    _api.wallet().then((value) {
-      _serverWallet = value;
-      _notify();
-    }).catchError((_) {});
-    _api.purchases().then((value) {
-      purchases = value;
-      _notify();
-    }).catchError((_) {});
+    _api
+        .wallet()
+        .then((value) {
+          _serverWallet = value;
+          _notify();
+        })
+        .catchError((_) {});
+    _api
+        .purchases()
+        .then((value) {
+          purchases = value;
+          _notify();
+        })
+        .catchError((_) {});
   }
 
-  void _addGoal(String goalType, String name, String description, DateTime date) {
-    final goal = Goal(id: 'local-goal-${_nextLocalId++}', name: name, description: description, goalType: goalType, scheduledAt: date);
+  void _addGoal(
+    String goalType,
+    String name,
+    String description,
+    DateTime date,
+  ) {
+    final goal = Goal(
+      id: 'local-goal-${_nextLocalId++}',
+      name: name,
+      description: description,
+      goalType: goalType,
+      scheduledAt: date,
+    );
     _customGoals.add(goal);
-    _localOccurrences = [..._localOccurrences, GoalOccurrence(id: 'occurrence-${_nextLocalId++}', goalId: goal.id, occursAt: date)];
+    _localOccurrences = [
+      ..._localOccurrences,
+      GoalOccurrence(
+        id: 'occurrence-${_nextLocalId++}',
+        goalId: goal.id,
+        occursAt: date,
+      ),
+    ];
     _notify();
   }
 
-  void addOneshot(String name, String description, DateTime date) => _addGoal(GoalType.oneshots, name, description, date);
-  void addRoutine(String name, String description, DateTime date) => _addGoal(GoalType.routines, name, description, date);
+  void addOneshot(String name, String description, DateTime date) =>
+      _addGoal(GoalType.oneshots, name, description, date);
+  void addRoutine(String name, String description, DateTime date) =>
+      _addGoal(GoalType.routines, name, description, date);
 
-  bool _isLocal(String occurrenceId) => _localOccurrences.any((item) => item.id == occurrenceId);
+  bool _isLocal(String occurrenceId) =>
+      _localOccurrences.any((item) => item.id == occurrenceId);
 
   Future<void> completeGoalOccurrence(String occurrenceId) async {
     if (_isLocal(occurrenceId)) {
-      final result = domain.completeGoalOccurrence(goals, _localOccurrences, occurrenceId);
+      final result = domain.completeGoalOccurrence(
+        goals,
+        _localOccurrences,
+        occurrenceId,
+      );
       _localOccurrences = result.occurrences;
-      _ledgerEntries = accountGoalOccurrenceRewards(_ledgerEntries, result.completion, DateTime.now()).ledgerEntries;
+      _ledgerEntries = accountGoalOccurrenceRewards(
+        _ledgerEntries,
+        result.completion,
+        DateTime.now(),
+      ).ledgerEntries;
       lastCompletion = result.completion;
       _notify();
       return;
@@ -97,11 +133,20 @@ class GoalsController extends ChangeNotifier {
       final result = await _api.completeOccurrence(occurrenceId);
       _overrides.remove(occurrenceId);
       _serverWallet = result.wallet;
-      final occurrence = result.journey.occurrences.where((item) => item.id == occurrenceId).firstOrNull;
-      final goal = goals.where((item) => item.id == occurrence?.goalId).firstOrNull;
+      final occurrence = result.journey.occurrences
+          .where((item) => item.id == occurrenceId)
+          .firstOrNull;
+      final goal = goals
+          .where((item) => item.id == occurrence?.goalId)
+          .firstOrNull;
       lastCompletion = goal == null
           ? null
-          : GoalCompletion(goalId: goal.id, occurrenceId: occurrenceId, goalName: goal.name, rewards: goal.rewards);
+          : GoalCompletion(
+              goalId: goal.id,
+              occurrenceId: occurrenceId,
+              goalName: goal.name,
+              rewards: goal.rewards,
+            );
       _packages.applyJourney(result.journey);
       _notify();
     } catch (_) {
@@ -109,27 +154,44 @@ class GoalsController extends ChangeNotifier {
     }
   }
 
-  void _change(String occurrenceId, List<GoalOccurrence> Function(List<GoalOccurrence>) change) {
+  void _change(
+    String occurrenceId,
+    List<GoalOccurrence> Function(List<GoalOccurrence>) change,
+  ) {
     if (_isLocal(occurrenceId)) {
       _localOccurrences = change(_localOccurrences);
     } else {
-      final changed = change(occurrences).where((item) => item.id == occurrenceId).firstOrNull;
+      final changed = change(occurrences)
+          .where((item) => item.id == occurrenceId)
+          .firstOrNull;
       if (changed != null) _overrides[occurrenceId] = changed;
     }
     _notify();
   }
 
-  void skipGoalOccurrence(String occurrenceId) =>
-      _change(occurrenceId, (items) => domain.skipGoalOccurrence(items, occurrenceId).occurrences);
+  void skipGoalOccurrence(String occurrenceId) => _change(
+    occurrenceId,
+    (items) => domain.skipGoalOccurrence(items, occurrenceId).occurrences,
+  );
 
   void postponeGoalOccurrence(String occurrenceId) => _change(
     occurrenceId,
-    (items) => domain.postponeGoalOccurrence(items, occurrenceId, DateTime.now().add(const Duration(hours: 1))).occurrences,
+    (items) => domain
+        .postponeGoalOccurrence(
+          items,
+          occurrenceId,
+          DateTime.now().add(const Duration(hours: 1)),
+        )
+        .occurrences,
   );
 
   Future<void> purchaseStoreItem(String storeId, String storeItemId) async {
     try {
-      final result = await _api.purchase(storeId, storeItemId, createRequestId('purchase'));
+      final result = await _api.purchase(
+        storeId,
+        storeItemId,
+        createRequestId('purchase'),
+      );
       _serverWallet = result.wallet;
       lastPurchase = PurchaseOutcome(purchase: result.purchase);
     } catch (error) {

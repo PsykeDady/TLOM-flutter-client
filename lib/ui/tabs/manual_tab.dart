@@ -11,7 +11,12 @@ import '../widgets.dart';
 /// Bilingual manual content, loaded from the canonical `assets/manual.json`.
 final Future<List<Json>> _manualSections = rootBundle
     .loadString('assets/manual.json')
-    .then((source) => (jsonDecode(source) as List).whereType<Map>().map((section) => section.cast<String, dynamic>()).toList());
+    .then(
+      (source) => (jsonDecode(source) as List)
+          .whereType<Map>()
+          .map((section) => section.cast<String, dynamic>())
+          .toList(),
+    );
 
 class ManualTab extends StatefulWidget {
   const ManualTab({super.key});
@@ -47,7 +52,8 @@ class _ManualTabState extends State<ManualTab> {
               ),
             ),
             const SizedBox(height: Space.s4),
-            if (sections.isEmpty && snapshot.hasData) EmptyState(t('manual.empty')),
+            if (sections.isEmpty && snapshot.hasData)
+              EmptyState(t('manual.empty')),
             CardGrid(
               wide: true,
               children: [
@@ -63,21 +69,46 @@ class _ManualTabState extends State<ManualTab> {
                             header: true,
                             child: Text(
                               localized(section['title'], locale),
-                              style: const TextStyle(color: TlomColors.primary, fontSize: 16.8, fontWeight: FontWeight.w700),
+                              style: const TextStyle(
+                                color: TlomColors.primary,
+                                fontSize: 16.8,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                           for (final (index, entry) in entries.indexed)
                             Container(
-                              padding: const EdgeInsets.symmetric(vertical: Space.s2),
+                              padding: const EdgeInsets.symmetric(
+                                vertical: Space.s2,
+                              ),
                               decoration: BoxDecoration(
-                                border: index == entries.length - 1 ? null : const Border(bottom: BorderSide(color: TlomColors.border)),
+                                border: index == entries.length - 1
+                                    ? null
+                                    : const Border(
+                                        bottom: BorderSide(
+                                          color: TlomColors.border,
+                                        ),
+                                      ),
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 spacing: Space.s1,
                                 children: [
-                                  Text(localized(entry['title'], locale), style: const TextStyle(fontSize: 15.2, fontWeight: FontWeight.w700)),
-                                  Text(localized(entry['body'], locale), style: const TextStyle(color: TlomColors.muted, fontSize: 14, height: 1.5)),
+                                  Text(
+                                    localized(entry['title'], locale),
+                                    style: const TextStyle(
+                                      fontSize: 15.2,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  Text(
+                                    localized(entry['body'], locale),
+                                    style: const TextStyle(
+                                      color: TlomColors.muted,
+                                      fontSize: 14,
+                                      height: 1.5,
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),

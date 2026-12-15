@@ -9,7 +9,9 @@ import 'state/session_controller.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Future.wait([loadMessages(), initializeDateFormatting()]);
-  final localization = LocalizationController(preference: await LocalizationController.loadPreference());
+  final localization = LocalizationController(
+    preference: await LocalizationController.loadPreference(),
+  );
   final session = SessionController();
   runApp(TlomApp(session: session, localization: localization));
   await session.init();

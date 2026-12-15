@@ -20,8 +20,14 @@ class SessionController extends ChangeNotifier with WidgetsBindingObserver {
     OidcClient Function(ServerConfig config)? oidcFactory,
   }) : _tokenStore = tokenStore ?? TokenStore(),
        _loginFlowFactory = loginFlowFactory ?? LoginFlow.new,
-       _apiFactory = apiFactory ?? ((config) => TlomApi(baseUrl: config.apiUrl)),
-       _oidcFactory = oidcFactory ?? ((config) => OidcClient(authority: config.oidcAuthority, clientId: config.oidcClientId));
+       _apiFactory =
+           apiFactory ?? ((config) => TlomApi(baseUrl: config.apiUrl)),
+       _oidcFactory =
+           oidcFactory ??
+           ((config) => OidcClient(
+             authority: config.oidcAuthority,
+             clientId: config.oidcClientId,
+           ));
 
   final TokenStore _tokenStore;
   final LoginFlow Function(OidcClient oidc) _loginFlowFactory;
@@ -54,13 +60,20 @@ class SessionController extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> init({ServerConfig? initialConfig}) async {
     WidgetsBinding.instance.addObserver(this);
     _configure(initialConfig ?? await ServerConfig.load());
-    final refreshToken = await _tokenStore.read(config.oidcAuthority, config.oidcClientId);
+    final refreshToken = await _tokenStore.read(
+      config.oidcAuthority,
+      config.oidcClientId,
+    );
     if (refreshToken != null) {
       try {
         _apply(await _oidc.refresh(refreshToken));
       } on OidcException {
         // The stored session expired or was revoked: forget it.
-        await _tokenStore.write(config.oidcAuthority, config.oidcClientId, null);
+        await _tokenStore.write(
+          config.oidcAuthority,
+          config.oidcClientId,
+          null,
+        );
       } catch (_) {
         // Issuer unreachable: keep the stored token for the next launch, stay signed out for now.
       }
@@ -95,7 +108,8 @@ class SessionController extends ChangeNotifier with WidgetsBindingObserver {
     _refreshTimer?.cancel();
     final expiresAt = tokens.expiresAt;
     if (expiresAt != null) {
-      final delay = expiresAt.difference(DateTime.now()) - const Duration(seconds: 30);
+      final delay =
+          expiresAt.difference(DateTime.now()) - const Duration(seconds: 30);
       _refreshTimer = Timer(delay.isNegative ? Duration.zero : delay, _refresh);
     }
   }
@@ -108,7 +122,8 @@ class SessionController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   /// Renews the access token; a rejected refresh token ends the session (like an expired web session).
-  Future<bool> _refresh() => _refreshing ??= _doRefresh().whenComplete(() => _refreshing = null);
+  Future<bool> _refresh() =>
+      _refreshing ??= _doRefresh().whenComplete(() => _refreshing = null);
 
   Future<bool> _doRefresh() async {
     final refreshToken = _tokens?.refreshToken;
@@ -120,7 +135,13 @@ class SessionController extends ChangeNotifier with WidgetsBindingObserver {
       final tokens = await _oidc.refresh(refreshToken);
       if (_tokens == null) return false;
       _apply(tokens);
-      unawaited(_tokenStore.write(config.oidcAuthority, config.oidcClientId, tokens.refreshToken));
+      unawaited(
+        _tokenStore.write(
+          config.oidcAuthority,
+          config.oidcClientId,
+          tokens.refreshToken,
+        ),
+      );
       notifyListeners();
       return true;
     } on OidcException {
@@ -140,14 +161,18 @@ class SessionController extends ChangeNotifier with WidgetsBindingObserver {
   void _expire() {
     if (_tokens == null) return;
     _clear();
-    unawaited(_tokenStore.write(config.oidcAuthority, config.oidcClientId, null));
+    unawaited(
+      _tokenStore.write(config.oidcAuthority, config.oidcClientId, null),
+    );
     notifyListeners();
   }
 
   /// Timers do not run while a mobile app is suspended: renew as soon as it comes back.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && (_tokens?.expiresWithin(const Duration(seconds: 30)) ?? false)) _refresh();
+    if (state == AppLifecycleState.resumed &&
+        (_tokens?.expiresWithin(const Duration(seconds: 30)) ?? false))
+      _refresh();
   }
 
   Future<void> login() async {
@@ -159,7 +184,13 @@ class SessionController extends ChangeNotifier with WidgetsBindingObserver {
     try {
       final tokens = await flow.run();
       _apply(tokens);
-      unawaited(_tokenStore.write(config.oidcAuthority, config.oidcClientId, tokens.refreshToken));
+      unawaited(
+        _tokenStore.write(
+          config.oidcAuthority,
+          config.oidcClientId,
+          tokens.refreshToken,
+        ),
+      );
     } on LoginCancelledException {
       // Nothing to report.
     } on LoopbackPortBusyException {

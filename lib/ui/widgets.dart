@@ -27,7 +27,13 @@ typedef PageFeedback = ({bool warning, String text});
 // ---------- page scaffolding ----------
 
 class GamePage extends StatelessWidget {
-  const GamePage({super.key, this.eyebrow, required this.heading, this.intro, required this.children});
+  const GamePage({
+    super.key,
+    this.eyebrow,
+    required this.heading,
+    this.intro,
+    required this.children,
+  });
 
   final String? eyebrow;
   final String heading;
@@ -38,14 +44,22 @@ class GamePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final screen = ScreenClass.of(context);
     final (padding, maxWidth) = switch (screen) {
-      ScreenClass.mobile => (const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, Space.s5), 960.0),
-      ScreenClass.tablet => (const EdgeInsets.fromLTRB(Space.s6, Space.s5, Space.s6, Space.s6), 768.0),
+      ScreenClass.mobile => (
+        const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, Space.s5),
+        960.0,
+      ),
+      ScreenClass.tablet => (
+        const EdgeInsets.fromLTRB(Space.s6, Space.s5, Space.s6, Space.s6),
+        768.0,
+      ),
       ScreenClass.desktop => (const EdgeInsets.all(Space.s6), 1312.0),
     };
     return Scrollbar(
       child: SingleChildScrollView(
         primary: true,
-        padding: padding + EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+        padding:
+            padding +
+            EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
         child: Center(
           child: ConstrainedBox(
             constraints: BoxConstraints(maxWidth: maxWidth),
@@ -55,7 +69,13 @@ class GamePage extends StatelessWidget {
                 if (eyebrow != null) Eyebrow(eyebrow!),
                 Semantics(
                   header: true,
-                  child: Text(heading, style: TextStyle(fontSize: screen == ScreenClass.mobile ? 24 : 27.2, fontWeight: FontWeight.w700)),
+                  child: Text(
+                    heading,
+                    style: TextStyle(
+                      fontSize: screen == ScreenClass.mobile ? 24 : 27.2,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
                 if (intro != null)
                   Padding(
@@ -64,7 +84,13 @@ class GamePage extends StatelessWidget {
                       alignment: AlignmentDirectional.centerStart,
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 736),
-                        child: Text(intro!, style: const TextStyle(color: TlomColors.muted, fontSize: 14.4)),
+                        child: Text(
+                          intro!,
+                          style: const TextStyle(
+                            color: TlomColors.muted,
+                            fontSize: 14.4,
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -84,12 +110,20 @@ class Eyebrow extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) =>
-      Padding(padding: const EdgeInsets.only(bottom: Space.s1), child: Text(text.toUpperCase(), style: TlomText.eyebrow));
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: Space.s1),
+    child: Text(text.toUpperCase(), style: TlomText.eyebrow),
+  );
 }
 
 class GameCard extends StatelessWidget {
-  const GameCard({super.key, required this.child, this.elevated = false, this.danger = false, this.flat = false});
+  const GameCard({
+    super.key,
+    required this.child,
+    this.elevated = false,
+    this.danger = false,
+    this.flat = false,
+  });
 
   final Widget child;
   final bool elevated;
@@ -102,10 +136,20 @@ class GameCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: EdgeInsets.all(flat ? Space.s3 : Space.s4),
     decoration: BoxDecoration(
-      color: flat ? TlomColors.background : (elevated ? TlomColors.surfaceElevated : TlomColors.surface),
+      color: flat
+          ? TlomColors.background
+          : (elevated ? TlomColors.surfaceElevated : TlomColors.surface),
       border: Border.all(color: danger ? TlomColors.danger : TlomColors.border),
       borderRadius: BorderRadius.all(flat ? Radii.sm : Radii.md),
-      boxShadow: flat ? null : const [BoxShadow(color: Color(0x4D000000), blurRadius: 32, offset: Offset(0, 12))],
+      boxShadow: flat
+          ? null
+          : const [
+              BoxShadow(
+                color: Color(0x4D000000),
+                blurRadius: 32,
+                offset: Offset(0, 12),
+              ),
+            ],
     ),
     child: child,
   );
@@ -131,14 +175,22 @@ class Stacked extends StatelessWidget {
   final double gap;
 
   @override
-  Widget build(BuildContext context) =>
-      Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: gap, children: children);
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: gap,
+    children: children,
+  );
 }
 
 /// CSS `repeat(auto-fill, minmax(min, 1fr))`: one column on phones, as many equal columns as fit from tablets up.
 /// Cards of a row share the same height.
 class CardGrid extends StatelessWidget {
-  const CardGrid({super.key, required this.children, this.wide = false, this.gap = Space.s3});
+  const CardGrid({
+    super.key,
+    required this.children,
+    this.wide = false,
+    this.gap = Space.s3,
+  });
 
   final List<Widget> children;
 
@@ -155,7 +207,12 @@ class CardGrid extends StatelessWidget {
     };
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = minWidth.isFinite ? ((constraints.maxWidth + gap) / (minWidth + gap)).floor().clamp(1, 12) : 1;
+        final columns = minWidth.isFinite
+            ? ((constraints.maxWidth + gap) / (minWidth + gap)).floor().clamp(
+                1,
+                12,
+              )
+            : 1;
         if (columns == 1) return Stacked(gap: gap, children: children);
         return Stacked(
           gap: gap,
@@ -167,7 +224,11 @@ class CardGrid extends StatelessWidget {
                   spacing: gap,
                   children: [
                     for (var index = start; index < start + columns; index++)
-                      Expanded(child: index < children.length ? children[index] : const SizedBox.shrink()),
+                      Expanded(
+                        child: index < children.length
+                            ? children[index]
+                            : const SizedBox.shrink(),
+                      ),
                   ],
                 ),
               ),
@@ -184,7 +245,13 @@ class SplitLine extends StatelessWidget {
   final Widget? end;
 
   @override
-  Widget build(BuildContext context) => Row(spacing: Space.s3, children: [Expanded(child: start), ?end]);
+  Widget build(BuildContext context) => Row(
+    spacing: Space.s3,
+    children: [
+      Expanded(child: start),
+      ?end,
+    ],
+  );
 }
 
 class CardTitle extends StatelessWidget {
@@ -193,8 +260,10 @@ class CardTitle extends StatelessWidget {
   final bool small;
 
   @override
-  Widget build(BuildContext context) =>
-      Semantics(header: true, child: Text(text, style: small ? TlomText.h4 : TlomText.h3));
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: Text(text, style: small ? TlomText.h4 : TlomText.h3),
+  );
 }
 
 // ---------- buttons ----------
@@ -212,11 +281,23 @@ class GameButton extends StatelessWidget {
     this.semanticLabel,
   });
 
-  const GameButton.secondary({super.key, required this.label, required this.onPressed, this.compact = false, this.icon, this.semanticLabel})
-    : variant = GameButtonVariant.secondary;
+  const GameButton.secondary({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.compact = false,
+    this.icon,
+    this.semanticLabel,
+  }) : variant = GameButtonVariant.secondary;
 
-  const GameButton.danger({super.key, required this.label, required this.onPressed, this.compact = false, this.icon, this.semanticLabel})
-    : variant = GameButtonVariant.danger;
+  const GameButton.danger({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.compact = false,
+    this.icon,
+    this.semanticLabel,
+  }) : variant = GameButtonVariant.danger;
 
   final String label;
   final VoidCallback? onPressed;
@@ -232,15 +313,24 @@ class GameButton extends StatelessWidget {
       GameButtonVariant.danger => TlomColors.danger,
       GameButtonVariant.secondary => Colors.transparent,
     };
-    final foreground = variant == GameButtonVariant.secondary ? TlomColors.foreground : TlomColors.onPrimary;
-    final text = Text(label, textAlign: TextAlign.center, semanticsLabel: semanticLabel);
+    final foreground = variant == GameButtonVariant.secondary
+        ? TlomColors.foreground
+        : TlomColors.onPrimary;
+    final text = Text(
+      label,
+      textAlign: TextAlign.center,
+      semanticsLabel: semanticLabel,
+    );
     return Opacity(
       opacity: onPressed == null ? 0.55 : 1,
       child: TextButton(
         onPressed: onPressed,
         style: TextButton.styleFrom(
           minimumSize: Size(0, compact ? 40 : 44),
-          padding: EdgeInsets.symmetric(horizontal: compact ? 6.4 : 12.8, vertical: compact ? 6.4 : 8.8),
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? 6.4 : 12.8,
+            vertical: compact ? 6.4 : 8.8,
+          ),
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           backgroundColor: background,
           disabledBackgroundColor: background,
@@ -248,13 +338,25 @@ class GameButton extends StatelessWidget {
           disabledForegroundColor: foreground,
           shape: RoundedRectangleBorder(
             borderRadius: const BorderRadius.all(Radii.sm),
-            side: variant == GameButtonVariant.secondary ? const BorderSide(color: TlomColors.border) : BorderSide.none,
+            side: variant == GameButtonVariant.secondary
+                ? const BorderSide(color: TlomColors.border)
+                : BorderSide.none,
           ),
-          textStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w700, fontSize: compact ? 12.8 : 16),
+          textStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
+            fontWeight: FontWeight.w700,
+            fontSize: compact ? 12.8 : 16,
+          ),
         ),
         child: icon == null
             ? text
-            : Row(mainAxisSize: MainAxisSize.min, spacing: Space.s1, children: [Icon(icon, size: 18), Flexible(child: text)]),
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: Space.s1,
+                children: [
+                  Icon(icon, size: 18),
+                  Flexible(child: text),
+                ],
+              ),
       ),
     );
   }
@@ -262,7 +364,13 @@ class GameButton extends StatelessWidget {
 
 /// Square bordered icon button (menu, close).
 class IconSquareButton extends StatelessWidget {
-  const IconSquareButton({super.key, required this.icon, required this.tooltip, required this.onPressed, this.size = 40});
+  const IconSquareButton({
+    super.key,
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+    this.size = 40,
+  });
 
   final IconData icon;
   final String tooltip;
@@ -279,7 +387,10 @@ class IconSquareButton extends StatelessWidget {
       padding: EdgeInsets.zero,
       style: IconButton.styleFrom(
         foregroundColor: TlomColors.foreground,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radii.sm), side: BorderSide(color: TlomColors.border)),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radii.sm),
+          side: BorderSide(color: TlomColors.border),
+        ),
       ),
     ),
   );
@@ -300,7 +411,11 @@ class TaskActions extends StatelessWidget {
         spacing: Space.s1,
         children: [
           for (var index = 0; index < columns; index++)
-            Expanded(child: index < children.length ? children[index] : const SizedBox.shrink()),
+            Expanded(
+              child: index < children.length
+                  ? children[index]
+                  : const SizedBox.shrink(),
+            ),
         ],
       ),
     ),
@@ -338,18 +453,27 @@ class OptionGroup<T> extends StatelessWidget {
         borderRadius: joined ? null : const BorderRadius.all(Radii.sm),
         child: Container(
           constraints: BoxConstraints(minHeight: joined ? 44 : 40),
-          padding: EdgeInsets.symmetric(horizontal: joined ? Space.s1 : Space.s3, vertical: Space.s2),
+          padding: EdgeInsets.symmetric(
+            horizontal: joined ? Space.s1 : Space.s3,
+            vertical: Space.s2,
+          ),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: active ? TlomColors.primary : null,
-            border: joined ? null : Border.all(color: active ? TlomColors.primary : TlomColors.border),
+            border: joined
+                ? null
+                : Border.all(
+                    color: active ? TlomColors.primary : TlomColors.border,
+                  ),
             borderRadius: joined ? null : const BorderRadius.all(Radii.sm),
           ),
           child: Text(
             labelOf(option),
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: active ? TlomColors.onPrimary : (joined ? TlomColors.muted : TlomColors.foreground),
+              color: active
+                  ? TlomColors.onPrimary
+                  : (joined ? TlomColors.muted : TlomColors.foreground),
               fontWeight: active || joined ? FontWeight.w700 : FontWeight.w400,
               fontSize: joined ? 12.8 : 16,
             ),
@@ -364,11 +488,26 @@ class OptionGroup<T> extends StatelessWidget {
     final content = joined
         ? Container(
             clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(border: Border.all(color: TlomColors.border), borderRadius: const BorderRadius.all(Radii.sm)),
-            child: Row(children: [for (final option in options) Expanded(child: _option(context, option))]),
+            decoration: BoxDecoration(
+              border: Border.all(color: TlomColors.border),
+              borderRadius: const BorderRadius.all(Radii.sm),
+            ),
+            child: Row(
+              children: [
+                for (final option in options)
+                  Expanded(child: _option(context, option)),
+              ],
+            ),
           )
-        : Wrap(spacing: Space.s2, runSpacing: Space.s2, children: [for (final option in options) _option(context, option)]);
-    return Opacity(opacity: enabled ? 1 : 0.55, child: Material(type: MaterialType.transparency, child: content));
+        : Wrap(
+            spacing: Space.s2,
+            runSpacing: Space.s2,
+            children: [for (final option in options) _option(context, option)],
+          );
+    return Opacity(
+      opacity: enabled ? 1 : 0.55,
+      child: Material(type: MaterialType.transparency, child: content),
+    );
   }
 }
 
@@ -389,7 +528,11 @@ class StatusBadge extends StatelessWidget {
       BadgeTone.skipped => TlomColors.danger,
       BadgeTone.reminder => TlomColors.cyan,
     };
-    return _Badge(text, color: color, border: tone == BadgeTone.free ? TlomColors.success : TlomColors.border);
+    return _Badge(
+      text,
+      color: color,
+      border: tone == BadgeTone.free ? TlomColors.success : TlomColors.border,
+    );
   }
 }
 
@@ -398,7 +541,8 @@ class TypeBadge extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => _Badge(text, color: TlomColors.primary, background: TlomColors.typeBadge);
+  Widget build(BuildContext context) =>
+      _Badge(text, color: TlomColors.primary, background: TlomColors.typeBadge);
 }
 
 class RewardBadge extends StatelessWidget {
@@ -407,8 +551,11 @@ class RewardBadge extends StatelessWidget {
   final bool experience;
 
   @override
-  Widget build(BuildContext context) =>
-      _Badge(text, color: experience ? TlomColors.cyan : TlomColors.warning, background: TlomColors.rewardBadge);
+  Widget build(BuildContext context) => _Badge(
+    text,
+    color: experience ? TlomColors.cyan : TlomColors.warning,
+    background: TlomColors.rewardBadge,
+  );
 }
 
 class _Badge extends StatelessWidget {
@@ -426,7 +573,14 @@ class _Badge extends StatelessWidget {
       border: border == null ? null : Border.all(color: border!),
       borderRadius: const BorderRadius.all(Radii.sm),
     ),
-    child: Text(text, style: TextStyle(color: color, fontSize: 12.8, fontWeight: FontWeight.w700)),
+    child: Text(
+      text,
+      style: TextStyle(
+        color: color,
+        fontSize: 12.8,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
   );
 }
 
@@ -437,23 +591,38 @@ class OccurrenceStatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    if (occurrence.status == OccurrenceStatus.completed) return StatusBadge(t('status.completed'), tone: BadgeTone.completed);
-    if (occurrence.status == OccurrenceStatus.skipped) return StatusBadge(t('status.skipped'), tone: BadgeTone.skipped);
-    if (occurrence.remindAt != null) return StatusBadge(t('status.reminder'), tone: BadgeTone.reminder);
+    if (occurrence.status == OccurrenceStatus.completed)
+      return StatusBadge(t('status.completed'), tone: BadgeTone.completed);
+    if (occurrence.status == OccurrenceStatus.skipped)
+      return StatusBadge(t('status.skipped'), tone: BadgeTone.skipped);
+    if (occurrence.remindAt != null)
+      return StatusBadge(t('status.reminder'), tone: BadgeTone.reminder);
     return StatusBadge(t('status.pending'), tone: BadgeTone.pending);
   }
 }
 
 class RewardBadges extends StatelessWidget {
-  const RewardBadges({super.key, required this.rewards, required this.currencies});
+  const RewardBadges({
+    super.key,
+    required this.rewards,
+    required this.currencies,
+  });
   final List<Reward> rewards;
   final List<Currency> currencies;
 
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    final symbols = {for (final currency in currencies) currency.id: currency.symbol};
-    final visible = rewards.where((reward) => reward.type == RewardType.experience || reward.type == RewardType.currency).toList();
+    final symbols = {
+      for (final currency in currencies) currency.id: currency.symbol,
+    };
+    final visible = rewards
+        .where(
+          (reward) =>
+              reward.type == RewardType.experience ||
+              reward.type == RewardType.currency,
+        )
+        .toList();
     if (visible.isEmpty) return const SizedBox.shrink();
     return Semantics(
       label: t('reward.label'),
@@ -465,8 +634,17 @@ class RewardBadges extends StatelessWidget {
           children: [
             for (final reward in visible)
               reward.type == RewardType.experience
-                  ? RewardBadge(t('reward.xp', {'amount': reward.amount}), experience: true)
-                  : RewardBadge(t('reward.currency', {'amount': reward.amount, 'symbol': symbols[reward.currencyId] ?? reward.currencyId})),
+                  ? RewardBadge(
+                      t('reward.xp', {'amount': reward.amount}),
+                      experience: true,
+                    )
+                  : RewardBadge(
+                      t('reward.currency', {
+                        'amount': reward.amount,
+                        'symbol':
+                            symbols[reward.currencyId] ?? reward.currencyId,
+                      }),
+                    ),
           ],
         ),
       ),
@@ -475,7 +653,11 @@ class RewardBadges extends StatelessWidget {
 }
 
 class ProgressDisplay extends StatelessWidget {
-  const ProgressDisplay({super.key, required this.progress, required this.label});
+  const ProgressDisplay({
+    super.key,
+    required this.progress,
+    required this.label,
+  });
   final MissionProgress progress;
   final String label;
 
@@ -502,7 +684,12 @@ class ProgressDisplay extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(t('progress.value', {'current': progress.current, 'target': progress.target})),
+              Text(
+                t('progress.value', {
+                  'current': progress.current,
+                  'target': progress.target,
+                }),
+              ),
               Text('${progress.percentage}%'),
             ],
           ),
@@ -515,7 +702,9 @@ class ProgressDisplay extends StatelessWidget {
 class Notice extends StatelessWidget {
   const Notice({super.key, required this.child, this.warning = false});
 
-  Notice.feedback(PageFeedback feedback, {super.key}) : child = Text(feedback.text), warning = feedback.warning;
+  Notice.feedback(PageFeedback feedback, {super.key})
+    : child = Text(feedback.text),
+      warning = feedback.warning;
 
   final Widget child;
   final bool warning;
@@ -528,7 +717,9 @@ class Notice extends StatelessWidget {
       padding: const EdgeInsets.all(Space.s4),
       decoration: BoxDecoration(
         color: warning ? TlomColors.noticeWarning : TlomColors.notice,
-        border: Border.all(color: warning ? TlomColors.warning : TlomColors.success),
+        border: Border.all(
+          color: warning ? TlomColors.warning : TlomColors.success,
+        ),
         borderRadius: const BorderRadius.all(Radii.md),
       ),
       child: child,
@@ -547,7 +738,10 @@ class LabeledField extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: Space.s1,
-    children: [Text(label.toUpperCase(), style: TlomText.eyebrow), child],
+    children: [
+      Text(label.toUpperCase(), style: TlomText.eyebrow),
+      child,
+    ],
   );
 }
 
@@ -600,7 +794,9 @@ class GameTextField extends StatelessWidget {
     decoration: InputDecoration(
       hintText: hint,
       fillColor: surface ? TlomColors.surface : null,
-      prefixIcon: search ? const Icon(Icons.search, size: 20, color: TlomColors.muted) : null,
+      prefixIcon: search
+          ? const Icon(Icons.search, size: 20, color: TlomColors.muted)
+          : null,
     ),
   );
 }
@@ -634,7 +830,12 @@ class DurationInput extends StatelessWidget {
           width: 128,
           child: Semantics(
             label: label ?? t('duration.amount'),
-            child: GameTextField(controller: amount, numeric: true, enabled: enabled, hint: allowEmpty ? t('common.optional') : null),
+            child: GameTextField(
+              controller: amount,
+              numeric: true,
+              enabled: enabled,
+              hint: allowEmpty ? t('common.optional') : null,
+            ),
           ),
         ),
         Expanded(
@@ -659,7 +860,12 @@ class DurationInput extends StatelessWidget {
 // ---------- modals ----------
 
 /// Bottom sheet on phones/tablets, centred dialog on desktop (CSS `.modal-layer`). Escape and the scrim dismiss it.
-Future<T?> showGameModal<T>(BuildContext context, {required WidgetBuilder builder, bool dismissible = true, double maxWidth = 512}) {
+Future<T?> showGameModal<T>(
+  BuildContext context, {
+  required WidgetBuilder builder,
+  bool dismissible = true,
+  double maxWidth = 512,
+}) {
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: dismissible,
@@ -670,7 +876,13 @@ Future<T?> showGameModal<T>(BuildContext context, {required WidgetBuilder builde
       final curved = CurvedAnimation(parent: animation, curve: Curves.easeOut);
       return FadeTransition(
         opacity: curved,
-        child: SlideTransition(position: Tween(begin: const Offset(0, 0.06), end: Offset.zero).animate(curved), child: child),
+        child: SlideTransition(
+          position: Tween(
+            begin: const Offset(0, 0.06),
+            end: Offset.zero,
+          ).animate(curved),
+          child: child,
+        ),
       );
     },
     pageBuilder: (context, _, _) {
@@ -680,7 +892,9 @@ Future<T?> showGameModal<T>(BuildContext context, {required WidgetBuilder builde
         bottom: false,
         child: AnimatedPadding(
           duration: const Duration(milliseconds: 150),
-          padding: EdgeInsets.only(bottom: media.viewInsets.bottom) + (desktop ? const EdgeInsets.all(Space.s5) : EdgeInsets.zero),
+          padding:
+              EdgeInsets.only(bottom: media.viewInsets.bottom) +
+              (desktop ? const EdgeInsets.all(Space.s5) : EdgeInsets.zero),
           child: Align(
             alignment: desktop ? Alignment.center : Alignment.bottomCenter,
             child: ConstrainedBox(
@@ -694,11 +908,20 @@ Future<T?> showGameModal<T>(BuildContext context, {required WidgetBuilder builde
                 elevation: 12,
                 shape: RoundedRectangleBorder(
                   side: const BorderSide(color: TlomColors.border),
-                  borderRadius: desktop ? const BorderRadius.all(Radii.lg) : const BorderRadius.vertical(top: Radii.lg),
+                  borderRadius: desktop
+                      ? const BorderRadius.all(Radii.lg)
+                      : const BorderRadius.vertical(top: Radii.lg),
                 ),
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(Space.s4) + EdgeInsets.only(bottom: desktop ? 0 : media.padding.bottom),
-                  child: SizedBox(width: double.infinity, child: builder(context)),
+                  padding:
+                      const EdgeInsets.all(Space.s4) +
+                      EdgeInsets.only(
+                        bottom: desktop ? 0 : media.padding.bottom,
+                      ),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: builder(context),
+                  ),
                 ),
               ),
             ),
@@ -721,9 +944,22 @@ class ModalHeader extends StatelessWidget {
       spacing: Space.s3,
       children: [
         Expanded(
-          child: Semantics(header: true, child: Text(title, style: const TextStyle(fontSize: 19.2, fontWeight: FontWeight.w700))),
+          child: Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: const TextStyle(
+                fontSize: 19.2,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
         ),
-        IconSquareButton(icon: Icons.close, tooltip: context.t('common.close'), onPressed: onClose ?? () => Navigator.of(context).maybePop()),
+        IconSquareButton(
+          icon: Icons.close,
+          tooltip: context.t('common.close'),
+          onPressed: onClose ?? () => Navigator.of(context).maybePop(),
+        ),
       ],
     ),
   );
@@ -744,22 +980,39 @@ Future<bool> showConfirmDialog(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ModalHeader(title),
-        if (message != null) Padding(padding: const EdgeInsets.only(bottom: Space.s3), child: Text(message)),
+        if (message != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Space.s3),
+            child: Text(message),
+          ),
         if (warning != null)
           Padding(
             padding: const EdgeInsets.only(bottom: Space.s3),
-            child: Text(warning, style: const TextStyle(color: TlomColors.danger, fontWeight: FontWeight.w700)),
+            child: Text(
+              warning,
+              style: const TextStyle(
+                color: TlomColors.danger,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
         Padding(
           padding: const EdgeInsets.only(top: Space.s1),
           child: Row(
             spacing: Space.s2,
             children: [
-              Expanded(child: GameButton.secondary(label: context.t('common.cancel'), onPressed: () => Navigator.of(context).pop(false))),
+              Expanded(
+                child: GameButton.secondary(
+                  label: context.t('common.cancel'),
+                  onPressed: () => Navigator.of(context).pop(false),
+                ),
+              ),
               Expanded(
                 child: GameButton(
                   label: confirmLabel,
-                  variant: destructive ? GameButtonVariant.danger : GameButtonVariant.primary,
+                  variant: destructive
+                      ? GameButtonVariant.danger
+                      : GameButtonVariant.primary,
                   onPressed: () => Navigator.of(context).pop(true),
                 ),
               ),
