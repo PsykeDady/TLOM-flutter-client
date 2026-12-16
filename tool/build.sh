@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds release artifacts on a Linux host and collects them in dist/.
 #   tool/build.sh [linux] [android]        (default: both)
-# Server defaults can be baked in:  TLOM_API_URL=… TLOM_OIDC_AUTHORITY=… TLOM_OIDC_CLIENT_ID=… tool/build.sh
+# Desktop builds default to the local TLOM server (127.0.0.1:18080/8180) via install.sh.
+# Server defaults can be overridden/baked in: TLOM_API_URL=… TLOM_OIDC_AUTHORITY=… TLOM_OIDC_CLIENT_ID=… tool/build.sh
 # Windows/macOS/iOS need their own host OS: see README.md.
 set -euo pipefail
 cd "$(dirname "$0")/.."

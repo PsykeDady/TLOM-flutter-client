@@ -62,9 +62,12 @@ Installation of the desktop client is supported on Linux: `<prefix>/bin/tlom-cli
 `--bundle` contains `install.sh`, so it installs without Flutter.
 
 Other options: `--no-build` reuses existing build outputs; `--dry-run` prints the plan.
-Optional server defaults passed as `--dart-define`: `TLOM_API_URL`, `TLOM_OIDC_AUTHORITY`,
-`TLOM_OIDC_CLIENT_ID`, `TLOM_DEV_TOOLS` (read from the environment when running the installer).
-The workspace-root `install.sh` runs the server installer and this one in sequence.
+Server defaults are passed as `--dart-define`: desktop builds default to the local TLOM server
+(`http://127.0.0.1:18080/api/v1`, `http://127.0.0.1:8180/realms/tlom`); override
+`TLOM_API_URL`, `TLOM_OIDC_AUTHORITY`, `TLOM_OIDC_CLIENT_ID`, `TLOM_DEV_TOOLS` from the
+environment to build for a different/published server (mobile builds bake the URL defines only
+when explicitly set). The workspace-root `install.sh` runs the server installer and this one in
+sequence and derives the client defaults from `--http-port` / `--oidc-port`.
 
 ## Build
 
@@ -92,15 +95,21 @@ The Android release is signed with the **debug key** (fine for sideloading, not 
 Precedence: value saved from the login screen ("Server settings") → environment variable (desktop only) →
 `--dart-define` at build time → built-in default.
 
-| Name | Default |
-|------|---------|
+The installer bakes the local server defaults `http://127.0.0.1:18080/api/v1` and
+`http://127.0.0.1:8180/realms/tlom` into desktop builds; pass `TLOM_API_URL` /
+`TLOM_OIDC_AUTHORITY` to `./install.sh` for published/remote builds. The table below lists the
+app's built-in defaults, used by `fvm flutter run` and mobile builds unless overridden.
+
+| Name | Built-in default |
+|------|------------------|
 | `TLOM_API_URL` | `http://localhost:8080/api/v1` (Android: `http://10.0.2.2:8080/api/v1`) |
 | `TLOM_OIDC_AUTHORITY` | `http://localhost:8180/realms/tlom` (Android: host `10.0.2.2`) |
 | `TLOM_OIDC_CLIENT_ID` | `tlom-flutter` |
 | `TLOM_DEV_TOOLS` (dart-define only) | `false`; `true` shows the database reset |
 | `TLOM_OIDC_LOOPBACK_PORT` (dart-define only) | `18081`; must match the redirect URI registered in Keycloak |
 
-Example against a local server started with `tlomctl start`:
+A client installed by `./install.sh` (or its Linux bundle) already points to a local server started
+with `tlomctl start`. Running an uninstalled build output directly still needs the addresses:
 
 ```sh
 TLOM_API_URL=http://127.0.0.1:18080/api/v1 TLOM_OIDC_AUTHORITY=http://127.0.0.1:8180/realms/tlom \

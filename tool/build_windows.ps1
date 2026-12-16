@@ -6,8 +6,15 @@
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 
-$defines = @()
-foreach ($name in 'TLOM_API_URL', 'TLOM_OIDC_AUTHORITY', 'TLOM_OIDC_CLIENT_ID', 'TLOM_DEV_TOOLS') {
+$apiUrl = $env:TLOM_API_URL
+if (-not $apiUrl) { $apiUrl = 'http://127.0.0.1:18080/api/v1' }
+$oidcAuthority = $env:TLOM_OIDC_AUTHORITY
+if (-not $oidcAuthority) { $oidcAuthority = 'http://127.0.0.1:8180/realms/tlom' }
+$defines = @(
+  "--dart-define=TLOM_API_URL=$apiUrl",
+  "--dart-define=TLOM_OIDC_AUTHORITY=$oidcAuthority"
+)
+foreach ($name in 'TLOM_OIDC_CLIENT_ID', 'TLOM_DEV_TOOLS') {
   $value = [Environment]::GetEnvironmentVariable($name)
   if ($value) { $defines += "--dart-define=$name=$value" }
 }

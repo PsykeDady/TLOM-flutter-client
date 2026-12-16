@@ -14,11 +14,13 @@
 # By default only the current platform is built (Flutter desktop builds cannot be
 # cross-compiled: linux only on Linux, windows only on Windows, macos/ios only on macOS).
 #
-# Optional server defaults baked in at build time (passed to flutter as --dart-define):
-#   TLOM_API_URL           e.g. http://127.0.0.1:18080/api/v1
-#   TLOM_OIDC_AUTHORITY    e.g. http://127.0.0.1:8180/realms/tlom
+# Server defaults baked in at build time (passed to flutter as --dart-define):
+#   TLOM_API_URL           desktop installer default: http://127.0.0.1:18080/api/v1
+#   TLOM_OIDC_AUTHORITY    desktop installer default: http://127.0.0.1:8180/realms/tlom
 #   TLOM_OIDC_CLIENT_ID    default: tlom-flutter
 #   TLOM_DEV_TOOLS         optional: 1
+# Desktop builds default to the local TLOM server; override these variables for
+# published/remote builds. Mobile builds bake them only when explicitly set.
 # At runtime the client also reads the same variables from the environment; a server
 # saved from the login screen takes precedence over env, dart-defines and defaults.
 #
@@ -125,7 +127,9 @@ macOS/iOS need Xcode.
 Runtime requirements (Linux): GTK 3 and a graphical session; libsecret + a keyring
 are optional. No Java, PostgreSQL or Keycloak is needed on the client machine.
 
-Server defaults baked into the build (optional):
+Server defaults baked into the build:
+  Desktop builds default to the local TLOM server (http://127.0.0.1:18080/api/v1,
+  http://127.0.0.1:8180/realms/tlom). Override for published/remote builds:
   TLOM_API_URL=... TLOM_OIDC_AUTHORITY=... TLOM_OIDC_CLIENT_ID=... ./install.sh
 
 After installing on Linux:
@@ -185,10 +189,33 @@ as_root() {
 	fi
 }
 
+DESKTOP_API_URL=http://127.0.0.1:18080/api/v1
+DESKTOP_OIDC_AUTHORITY=http://127.0.0.1:8180/realms/tlom
+
 DART_DEFINES=()
 for name in TLOM_API_URL TLOM_OIDC_AUTHORITY TLOM_OIDC_CLIENT_ID TLOM_DEV_TOOLS; do
 	[ -n "${!name:-}" ] && DART_DEFINES+=("--dart-define=$name=${!name}")
 done
+
+TARGET_DEFINES=()
+set_target_defines() {
+	local target=$1 api=${TLOM_API_URL:-} oidc=${TLOM_OIDC_AUTHORITY:-}
+	case $target in
+		linux | windows | macos)
+			: "${api:=$DESKTOP_API_URL}"
+			: "${oidc:=$DESKTOP_OIDC_AUTHORITY}"
+			;;
+	esac
+	TARGET_DEFINES=()
+	[ -n "$api" ] && TARGET_DEFINES+=("--dart-define=TLOM_API_URL=$api")
+	[ -n "$oidc" ] \
+		&& TARGET_DEFINES+=("--dart-define=TLOM_OIDC_AUTHORITY=$oidc")
+	[ -n "${TLOM_OIDC_CLIENT_ID:-}" ] \
+		&& TARGET_DEFINES+=("--dart-define=TLOM_OIDC_CLIENT_ID=${TLOM_OIDC_CLIENT_ID}")
+	[ -n "${TLOM_DEV_TOOLS:-}" ] \
+		&& TARGET_DEFINES+=("--dart-define=TLOM_DEV_TOOLS=${TLOM_DEV_TOOLS}")
+	return 0
+}
 
 host_targets() {
 	case $HOST_OS in
@@ -287,8 +314,10 @@ Install:
 Run without installing:
   ./tlom_client
 
-The server is a separate application (TLOM-server). Configure its address from the
-login screen ("Server settings") or with environment variables:
+The server is a separate application (TLOM-server). This desktop build is
+preconfigured for the local default server (http://127.0.0.1:18080/api/v1 and
+http://127.0.0.1:8180/realms/tlom). Configure another server from the login
+screen ("Server settings") or with environment variables:
   TLOM_API_URL=http://127.0.0.1:18080/api/v1 \\
   TLOM_OIDC_AUTHORITY=http://127.0.0.1:8180/realms/tlom ./tlom_client
 Requirements: GTK 3 and a graphical session; libsecret + a keyring keep you signed in
@@ -306,7 +335,8 @@ build_linux() {
 		[ -x "$bundle/tlom_client" ] || die "--no-build requires a previous Linux build in $bundle"
 	else
 		step "Building the Player Client (Linux release bundle)"
-		run_flutter build linux --release "${DART_DEFINES[@]}" \
+		set_target_defines linux
+		run_flutter build linux --release "${TARGET_DEFINES[@]}" \
 			|| die "Player Client Linux build failed (run '$FLUTTER_BIN doctor' to check the Linux toolchain)"
 		[ -x "$bundle/tlom_client" ] || die "Player Client build produced no $bundle/tlom_client"
 	fi
@@ -320,7 +350,8 @@ build_android() {
 		[ -f "$apk" ] || die "--no-build requires a previous Android build at $apk"
 	else
 		step "Building the Player Client (Android release APK)"
-		run_flutter build apk --release "${DART_DEFINES[@]}" \
+		set_target_defines android
+		run_flutter build apk --release "${TARGET_DEFINES[@]}" \
 			|| die "Player Client Android build failed (check the Android SDK and JDK configuration)"
 		[ -f "$apk" ] || die "Player Client build produced no $apk"
 	fi
@@ -335,6 +366,7 @@ build_windows() {
 	local zip=$ROOT/dist/tlom-client-$VERSION-windows-x64.zip
 	if [ "$NO_BUILD" = 0 ]; then
 		step "Building the Player Client (Windows release)"
+		set_target_defines windows
 		local ps=
 		for candidate in powershell.exe pwsh.exe pwsh; do
 			if command -v "$candidate" >/dev/null 2>&1; then
@@ -346,7 +378,7 @@ build_windows() {
 			(cd "$ROOT" && "$ps" -NoProfile -ExecutionPolicy Bypass -File tool/build_windows.ps1) \
 				|| die "Player Client Windows build failed"
 		else
-			run_flutter build windows --release "${DART_DEFINES[@]}" \
+			run_flutter build windows --release "${TARGET_DEFINES[@]}" \
 				|| die "Player Client Windows build failed (Visual Studio C++ + ATL required)"
 			mkdir -p "$ROOT/dist"
 			(
@@ -366,7 +398,8 @@ build_macos() {
 	local zip=$ROOT/dist/tlom-client-$VERSION-macos-$ARCH.zip
 	if [ "$NO_BUILD" = 0 ]; then
 		step "Building the Player Client (macOS release)"
-		run_flutter build macos --release "${DART_DEFINES[@]}" \
+		set_target_defines macos
+		run_flutter build macos --release "${TARGET_DEFINES[@]}" \
 			|| die "Player Client macOS build failed (Xcode required)"
 		[ -d "$app" ] || die "Player Client build produced no $app"
 		mkdir -p "$ROOT/dist"
@@ -384,7 +417,8 @@ build_ios() {
 	[ "$HOST_OS" = macos ] || die "iOS builds require a macOS host (Xcode required)"
 	if [ "$NO_BUILD" = 0 ]; then
 		step "Building the Player Client (iOS release IPA)"
-		run_flutter build ipa --release "${DART_DEFINES[@]}" \
+		set_target_defines ios
+		run_flutter build ipa --release "${TARGET_DEFINES[@]}" \
 			|| die "Player Client iOS build failed (Xcode/signing required)"
 	fi
 	local ipa
@@ -513,6 +547,8 @@ planned_summary() {
 	fi
 	if [ "${#DART_DEFINES[@]}" -gt 0 ]; then
 		say "  dart-defines  ${DART_DEFINES[*]}"
+	else
+		say "  dart-defines  desktop $DESKTOP_API_URL / $DESKTOP_OIDC_AUTHORITY (env-overridable)"
 	fi
 	if [ "$NO_BUILD" = 1 ]; then
 		say "  build         reused"
@@ -574,7 +610,8 @@ main() {
 	step "Done"
 	say "Start the Player Client: $BIN_DIR/tlom-client"
 	say "Desktop entry:          $DESKTOP_DIR/tlom-client.desktop"
-	say "Server:                 set it in the login screen or export TLOM_API_URL / TLOM_OIDC_AUTHORITY"
+	say "Server:                 preconfigured for $DESKTOP_API_URL / $DESKTOP_OIDC_AUTHORITY"
+	say "                        override in the login screen or with TLOM_API_URL / TLOM_OIDC_AUTHORITY"
 	if [ "${#ARTIFACTS[@]}" -gt 0 ]; then
 		say "Artifacts:              $ROOT/dist"
 	fi
